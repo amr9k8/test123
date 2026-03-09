@@ -1,0 +1,45 @@
+package com.manageengine.ads.fw.popup;
+
+public class PopupSelectionConstants {
+   public static final String ADS_OBJECT_TYPE_TABLE = "ADSObjectType";
+   public static final String ADS_OBJECT_VIEW_MODEL_TABLE = "ADSObjectViewModel";
+   public static final String ADSPOPUP_SELECTION_TABLE = "ADSPopupSelection";
+   public static final String ADSOBJECT_POPUP_TABLE = "ADSObjectPopup";
+   public static final String ADSPOPUP_TAB_MAPPING_TABLE = "ADSPopupTabMappping";
+   public static final String ADSPOPUP_ADVANCED_FILTER_TABLE = "ADSPopupAdvancedFilter";
+   public static final String ADSFILTER_TO_VIEW_MODEL_TABLE = "ADSFilterToViewModel";
+   public static final String ADSPOPUP_MENU_MAPPING_TABLE = "ADSPopupMenuMapping";
+   public static final String ADSPOPUP_MENU_TO_DATAMODEL_TABLE = "ADSPopupMenuToDataModel";
+   public static final String ADSPOPUP_HEADER_MENU_MAPPING_TABLE = "ADSPopupHeaderMenuMapping";
+   public static final String ADSPOPUP_HEADER_MENU_TO_DATAMODEL_TABLE = "ADSPopupHeaderMenuToDataModel";
+   public static final String POPUP_ID = "POPUP_ID";
+   public static final String POPUP_TYPE_ID = "POPUP_TYPE_ID";
+   public static final String POPUP_SCRIPT_CONFIG_ID = "POPUP_SCRIPT_CONFIG_ID";
+   public static final String POPUP_TAB_ID = "POPUP_TAB_ID";
+   public static final String ADVANCED_FILTER_ID = "ADVANCED_FILTER_ID";
+   public static final String POPUP_DATA_MODEL_ID = "POPUP_DATA_MODEL_ID";
+   public static final String POPUP_MENU_DATA_MODEL_ID = "POPUP_MENU_DATA_MODEL_ID";
+   public static final String PRIORITY = "PRIORITY";
+   public static final String IS_DEFAULT_SELECTED = "IS_DEFAULT_SELECTED";
+   public static final String ADVANCED_FILTER_NAME = "ADVANCED_FILTER_NAME";
+   public static final String POPUP_MENU_ID = "POPUP_MENU_ID";
+   public static final String VIEW_NAME = "VIEW_NAME";
+   public static final String CLASS_NAME = "CLASS_NAME";
+   public static final String TILE_NAME = "TILE_NAME";
+   public static final Integer SEARCH = 1;
+   public static final Integer REFRESH = 4;
+   public static final Integer NAVIGATE = 3;
+   public static final Integer DOMAIN_SELECTION = 6;
+   public static final Integer PRIMARY_GROUP_ID = 7;
+   public static final int POPUP_TABLE_DATA_MODEL = 1;
+   public static final String IS_SINGLE_OR_MULTIPLE = "IS_SINGLE_OR_MULTIPLE";
+   public static final String VIEW_MODEL_ID = "VIEW_MODEL_ID";
+   public static final String OBJECT_TYPE_ID = "OBJECT_TYPE_ID";
+   public static final Integer BOARD_ID = 2;
+   public static final Integer DONT_INHERIT_OUS = 8;
+   public static final Integer LAYOUT_SELECTION_POPUP = 4;
+   public static final Integer RV_COLUMN_CUSTOMIZATION_POPUP = 2;
+   public static final Integer CONTACT_MEMBER_OF_POPUP = 5;
+   public static final Integer EXCLUDE_CHILD_OU = 10;
+   public static final String FOREST_ALL_DOMAINS = "FOREST_ALL_DOMAINS";
+}

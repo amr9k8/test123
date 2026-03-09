@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+	<!-- $Id$ -->
+	<!DOCTYPE
+ struts-config PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+"http://struts.apache.org/dtds/struts-config_1_3.dtd"
+	>
+<struts-config>
+	<action-mappings>
+		<action path="/home" forward="Home"/>
+		<action path="/mDeviceEnrollment" type="com.adventnet.sym.adsm.common.webclient.mobilemanager.profile.ios.IOSProfileInstallation" parameter="mTCall" scope="request">
+			<forward name="authenticate" path="/jsp/mobile/mapp/mpm/Authentication.jsp"/>
+		</action>
+		<action path="/mLogin" forward="Login"/>
+		<action path="/mEnrollment" type="com.adventnet.sym.adsm.common.webclient.mobile.mapp.passwordselfservice.Enrollment" parameter="methodToCall" validate="false">
+			<forward name="settings" path="Enrollment"/>
+			<forward name="Redirect" path="/m/mAuthorization.do?isMobile=true"/>
+			<forward name="adminEnrollment" path="Enrollment"/>
+			<forward name="adminEnrollResult" path="/m/mAuthorization.do?isMobile=true"/>
+		</action>
+		<action path="/mMFARecovery" type="com.adventnet.sym.adsm.common.webclient.mobile.mapp.passwordselfservice.Enrollment" parameter="methodToCall" validate="false">
+			<forward name="backupCode" path="BackupCode"/>
+		</action>
+		<action path="/mSelfChangePassword" type="com.adventnet.sym.adsm.common.webclient.mobile.mapp.passwordselfservice.ChangePasswordAction" validate="false" scope="request">
+			<forward name="page" path="ChangePassword"/>
+			<forward name="userChangePwdResult" path="/m/mAuthorization.do?isMobile=true"/>
+			<forward name="adminChangePwd" path="ChangePassword"/>
+			<forward name="adminChangePwdResult" path="/m/mAuthorization.do?isMobile=true"/>
+			<forward name="DULicenseError" path="DULicenseErrorWithTabs"/>
+			<forward name="AdminLicenseError" path="AdminLicenseErrorWithTabs"/>
+		</action>
+		<action path="/mLogout" forward="/jsp/mobile/mapp/authentication/logout.jsp"/> <!--In mobile site login and RP/UA we are using the same flow for the log out so we are using same API in both flow-->
+		<action path="/mSessionExpiry" type="com.adventnet.sym.adsm.common.webclient.mobile.mapp.passwordselfservice.SessionExpiry" parameter="methodToCall">
+			<forward name="sessionExpiry" path="SessionExpire"/>
+		</action>
+		<action path="/mUserMustChangePwd" type="com.adventnet.sym.adsm.common.webclient.mobile.mapp.passwordselfservice.UserMustChangePwd" validate="false" scope="request" parameter="methodToCall">
+			<forward name="page" path="UMCP"/>
+			<forward name="error" path="SessionExpire"/>
+			<forward name="home" path="Home"/>
+		</action>
+		<action path="/mAuthorization.do" forward="/showLogin.cc?action=authorization"/>
+		<action path="/mErrorPage" forward="GlobalError"/>
+		<action path="/mSearch" forward="SearchPage"/>
+		<action path="/mDisclaimer" type="com.adventnet.sym.adsm.common.webclient.selfservice.SelfServiceAction" validate="false" scope="request" parameter="methodToCall">
+			<forward name="UserDisclaimer" path="/jsp/mobile/mapp/passwordselfservice/selfservice/UserDisclaimer.jsp"/>
+		</action>
+	</action-mappings>
+</struts-config>

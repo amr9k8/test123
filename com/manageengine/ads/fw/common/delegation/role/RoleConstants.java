@@ -1,0 +1,40 @@
+package com.manageengine.ads.fw.common.delegation.role;
+
+public class RoleConstants {
+   public static final String ADS_ROLES = "ADSRoles";
+   public static final String ADS_ACTIONS = "ADSActions";
+   public static final String ADS_IMPLIED_ACTION = "ADSImpliedAction";
+   public static final String ADS_ROLE_VS_ACTIONS = "ADSRoleVsActions";
+   public static final String ADS_ACTION_VS_ENDPOINTS = "ADSActionVsEndpoints";
+   public static final String ADS_ACTION_VS_API = "ADSActionVsAPI";
+   public static final String ADS_ROLE_VS_APIS = "ADSRoleVsAPIs";
+   public static final String ADS_PRODUCT_APIS = "ADSProductAPIs";
+   public static final String ADS_ACTION_VS_EMBER_RESOURCE = "ADSActionVsEmberResource";
+   public static final String ADS_ACTION_VS_UI_TABLE = "ADSActionVsUITable";
+   public static final String ADS_EMBER_RESOURCE = "ADSEmberResource";
+   public static final String RESOURCE_ID = "RESOURCE_ID";
+   public static final String ACTION_ID = "ACTION_ID";
+   public static final String IMPLIED_ACTION_ID = "IMPLIED_ACTION_ID";
+   public static final String IMPLIED_ACTIONS = "IMPLIED_ACTIONS";
+   public static final String DEPENDANT_ACTIONS = "DEPENDANT_ACTIONS";
+   public static final String API_ID = "API_ID";
+   public static final String TABLEID = "TABLEID";
+   public static final String PARENT_ACTION_ID = "PARENT_ACTION_ID";
+   public static final String ACTION_TYPE_ID = "ACTION_TYPE_ID";
+   public static final String ROLE_ID = "ROLE_ID";
+   public static final String ROLE_NAME = "ROLE_NAME";
+   public static final String OLD_ROLE_NAME = "OLD_ROLE_NAME";
+   public static final String ROLE_DESCRIPTION = "ROLE_DESCRIPTION";
+   public static final String CREATION_TIME = "CREATION_TIME";
+   public static final String MODIFIED_TIME = "MODIFIED_TIME";
+   public static final String IS_DEFAULT = "IS_DEFAULT";
+   public static final String DISPLAY_NAME = "DISPLAY_NAME";
+   public static final String ACTION_NAME = "ACTION_NAME";
+   public static final String ARE_ACTIONS_UPDATED = "ARE_ACTIONS_UPDATED";
+   public static final String COPIED_ROLE_ID = "COPIED_ROLE_ID";
+   public static final String COPIED_ROLE_NAME = "COPIED_ROLE_NAME";
+   public static final String DELEGATION_MODULE_NAME = "DELEGATION";
+   public static final String IS_READ_ONLY = "IS_READ_ONLY";
+   public static final String[] SUPER_ADMIN_ROLES = new String[]{"Admin", "Administrator"};
+   public static final String DELE_STATIC_ROLE_ACTION_TYPES = "ADSActionTypes";
+}

@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+	<!DOCTYPE
+ struts-config PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+"http://struts.apache.org/dtds/struts-config_1_3.dtd" 
+	>
+<struts-config>
+	<!--
+	Start of Form Bean Definitions 
+	-->
+	<form-beans>
+		<form-bean name="DomainDetails" type="org.apache.struts.action.DynaActionForm">
+			<form-property name="oldDomainName" type="java.lang.String"/>
+			<form-property name="DOMAIN_ID" type="java.lang.Long" initial="0"/>
+			<form-property name="DOMAIN_NAME" type="java.lang.String"/>
+			<form-property name="DOMAIN_CONTROLLER_LIST" type="java.util.ArrayList"/>
+			<form-property name="USER_DISTINGUISHED_NAME" type="java.lang.String"/>
+			<form-property name="PASSWORD" type="java.lang.String"/>
+			<form-property name="operation" type="java.lang.String"/>
+			<form-property name="oldOperation" type="java.lang.String"/>
+			<form-property name="IS_AUTHENTICATION_REQUIRED" type="java.lang.String"/>
+			<form-property name="DOMAIN_DISPLAY_NAME" type="java.lang.String"/>
+		</form-bean>
+		<form-bean name="LogonLayout" type="org.apache.struts.action.DynaActionForm">
+			<form-property name="imgName" type="org.apache.struts.upload.FormFile"/>
+		</form-bean>
+		<form-bean name="PolicyConfigBean" type="org.apache.struts.validator.DynaValidatorForm">
+			<form-property name="ACTION_IDS" type="java.lang.String[]" initial=""/>
+			<form-property name="SEL_OULIST" type="java.util.ArrayList"/>
+			<form-property name="SEL_GROUPLIST" type="java.util.ArrayList"/>
+			<form-property name="SCHEDULE_UNLOCK" type="java.lang.String"/>
+			<form-property name="TIME_OF_DAY_UNLOCK" type="java.lang.Long"/>
+			<form-property name="DAY_OF_WEEK_UNLOCK" type="java.lang.Integer"/>
+			<form-property name="DATE_OF_MONTH_UNLOCK" type="java.lang.Integer"/>
+			<form-property name="SCHEDULE_RESET" type="java.lang.String"/>
+			<form-property name="TIME_OF_DAY_RESET" type="java.lang.Long"/>
+			<form-property name="DAY_OF_WEEK_RESET" type="java.lang.Integer"/>
+			<form-property name="DATE_OF_MONTH_RESET" type="java.lang.Integer"/>
+			<form-property name="hours" type="java.lang.String[]"/>
+			<form-property name="hourValues" type="java.lang.Long[]"/>
+			<form-property name="days" type="java.lang.String[]"/>
+			<form-property name="dayValues" type="java.lang.Integer[]"/>
+			<form-property name="date" type="java.lang.String[]"/>
+			<form-property name="dateValues" type="java.lang.Integer[]"/>
+			<form-property name="SCHEDULE_NAME" type="java.lang.String"/>
+			<form-property name="DESCRIPTION" type="java.lang.String"/>
+			<form-property name="POLICY_ID" type="java.lang.Long"/>
+			<form-property name="SEARCH_PATTERN" type="java.lang.String"/>
+			<form-property name="QUESTIONS" type="java.util.ArrayList"/>
+			<form-property name="sessionSelOUs" type="java.util.ArrayList"/>
+		</form-bean>
+		<!--Self Update Bean starts here-->
+		<!--if we want to use any method(except get,getMap) to retrive values from bean, should extend it in SelfServiceBean otherwise IAM jar will escape these chars and bean will retuen escaped values-->
+		<form-bean name="SelfServiceBean" type="com.adventnet.sym.adsm.common.webclient.selfservice.SelfServiceBean">
+			<!-- Fields added from CSVUserBean -->
+			<form-property name="enableSelfServiceportal" type="java.lang.String" initial="true"/>
+			<form-property name="domainName" type="java.lang.String" initial=""/>
+			<form-property name="keyLdapName" type="java.lang.String" initial=""/>
+			<form-property name="userCreationID" type="java.lang.Long"/>
+			<form-property name="attributeList" type="java.util.ArrayList"/>
+			<form-property name="customAttributeList" type="java.util.ArrayList"/>
+			<form-property name="resultAttributeList" type="java.util.ArrayList"/>
+			<form-property name="ImportCount" type="java.lang.Long" initial="0"/>
+			<form-property name="userPhoto" type="org.apache.struts.upload.FormFile"/>
+			<form-property name="ascending" type="java.lang.String" initial="true"/>
+			<form-property name="RANGE" type="java.lang.Integer" initial="25"/>
+			<form-property name="FROM_INDEX" type="java.lang.Long" initial="1"/>
+			<form-property name="TO_INDEX" type="java.lang.Long" initial="25"/>
+			<form-property name="PAGE_NUMBER" type="java.lang.String" initial="1"/>
+			<form-property name="attributeId" type="java.lang.Integer"/>
+			<form-property name="selectedSIDs" type="java.util.ArrayList"/>
+			<form-property name="deSelectedSIDs" type="java.util.ArrayList"/>
+			<form-property name="selectAllUsers" type="java.lang.String" initial="false"/>
+			<form-property name="NAND_ACCOUNT_STATUS" type="java.lang.Integer" initial="0"/>
+			<form-property name="USER_CANT_CHANGE_PWD" type="java.lang.Boolean" initial="false"/>
+			<!-- Fields added from CSVUserBean -->
+			<form-property name="operation" type="java.lang.String"/>
+			<form-property name="browse" type="org.apache.struts.upload.FormFile"/>
+			<form-property name="header" type="java.lang.Boolean" initial="true"/>
+			<form-property name="fileName" type="java.lang.String" initial=""/>
+			<form-property name="container" type="java.lang.String" initial=""/>
+			<!--User Formats Properties starts here-->
+			<form-property name="LOGON_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="SAM_ACCOUNT_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="DISPLAY_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="FULL_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="EMAIL_ADDRESS_FORMAT" type="java.lang.Long"/>
+			<form-property name="MAIL_ALIAS_FORMAT" type="java.lang.Long"/>
+			<form-property name="SIMPLE_DISPLAY_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="ME_MAIL_ALIAS_FORMAT" type="java.lang.Long"/>
+			<form-property name="ME_SIMPLE_DISPLAY_NAME_FORMAT" type="java.lang.Long"/>
+			<form-property name="TARGET_ADDRESS_FORMAT" type="java.lang.Long"/>
+			<!--User Formats Properties Ends here-->
+			<!--
+			User General Details Attribute starts here 
+			-->
+			<form-property name="FIRST_NAME" type="java.lang.String" initial=""/>
+			<form-property name="LAST_NAME" type="java.lang.String" initial=""/>
+			<form-property name="INITIAL" type="java.lang.String" initial=""/>
+			<form-property name="LOGON_NAME" type="java.lang.String" initial=""/>
+			<form-property name="UPN_SUFFIX" type="java.lang.String" initial=""/>
+			<form-property name="SAM_ACCOUNT_NAME" type="java.lang.String" initial=""/>
+			<form-property name="DISPLAY_NAME" type="java.lang.String" initial=""/>
+			<form-property name="FULL_NAME" type="java.lang.String" initial=""/>
+			<form-property name="DESCRIPTION" type="java.lang.String" initial=""/>
+			<!--
+			User General Details Attribute Ends here 
+			-->
+			<!--
+			User Security Attributes Starts here
+			-->
+			<form-property name="SCRIPT_PATH" type="java.lang.String" initial=""/>
+			<form-property name="PROFILE_PATH" type="java.lang.String" initial=""/>
+			<form-property name="HOME_DIRECTORY" type="java.lang.String" initial=""/>
+			<form-property name="HOME_DRIVE" type="java.lang.String" initial=""/>
+			<form-property name="localHomeDirectory" type="java.lang.String" initial=""/>
+			<form-property name="networkHomeDirectory" type="java.lang.String" initial=""/>
+			<form-property name="homeDriveList" type="java.util.ArrayList"/>
+			<form-property name="homeFolder" type="java.lang.String" initial="local"/>
+			<form-property name="PASSWORD" type="java.lang.String" initial=""/>
+			<form-property name="PASSWORD_TYPE" type="java.lang.String" initial="sameasusername"/>
+			<form-property name="passwdLastSet" type="java.lang.String" initial=""/>
+			<form-property name="PASSWORD_LAST_SET" type="java.lang.Long" initial="0"/>
+			<form-property name="userAccountControl" type="java.lang.String" initial=""/>
+			<form-property name="preUserAccountControl" type="java.lang.String" initial=""/>
+			<form-property name="usrFlgString" type="java.lang.String" initial=""/>
+			<form-property name="USER_FLAGS" type="java.lang.Integer" initial="0"/>
+			<form-property name="ACCOUNT_STATUS" type="java.lang.Integer" initial="512"/>
+			<form-property name="accountExpiresStatus" type="java.lang.String" initial="never"/>
+			<form-property name="accountExpiresValue" type="java.lang.String" initial=""/>
+			<form-property name="accountExpiresDate" type="java.lang.String" initial=""/>
+			<form-property name="ACCOUNT_EXPIRY_DATE" type="java.lang.Long" initial="0"/>
+			<form-property name="MEMBER_OF" type="java.util.ArrayList"/>
+			<form-property name="PRIMARY_GROUP" type="java.util.Properties"/>
+			<form-property name="PRIMARY_GROUP_ID" type="java.lang.String" initial=""/>
+			<form-property name="logonToPermission" type="java.lang.String" initial="allComputers"/>
+			<form-property name="logonSystems" type="java.lang.String" initial=""/>
+			<form-property name="LOGON_TO" type="java.lang.String" initial=""/>
+			<!--
+			User Security Attributes Attributes Ends here 
+			-->
+			<!--
+			User Contact Attributes Starts here 
+			-->
+			<form-property name="STREET_ADDRESS" type="java.lang.String" initial=""/>
+			<form-property name="P_O_BOX" type="java.lang.String" initial=""/>
+			<form-property name="CITY" type="java.lang.String" initial=""/>
+			<form-property name="STATE_PROVINCE" type="java.lang.String" initial=""/>
+			<form-property name="ZIP_POSTAL_CODE" type="java.lang.String" initial=""/>
+			<form-property name="TELEPHONE_NUMBER" type="java.lang.String" initial=""/>
+			<form-property name="HOME_PHONE" type="java.lang.String" initial=""/>
+			<form-property name="PAGER" type="java.lang.String" initial=""/>
+			<form-property name="MOBILE" type="java.lang.String" initial=""/>
+			<form-property name="FAX" type="java.lang.String" initial=""/>
+			<form-property name="IP_PHONE" type="java.lang.String" initial=""/>
+			<form-property name="WEB_PAGE" type="java.lang.String" initial=""/>
+			<form-property name="TITLE" type="java.lang.String" initial=""/>
+			<form-property name="DEPARTMENT" type="java.lang.String" initial=""/>
+			<form-property name="COMPANY" type="java.lang.String" initial=""/>
+			<form-property name="OFFICE" type="java.lang.String" initial=""/>
+			<form-property name="MANAGER" type="java.lang.String" initial=""/>
+			<form-property name="managerText" type="java.lang.String" initial=""/>
+			<form-property name="NOTES" type="java.lang.String" initial=""/>
+			<form-property name="COUNTRY" type="java.lang.String"/>
+			<form-property name="COUNTRY_CODE" type="java.lang.Integer"/>
+			<form-property name="COUNRTY_TWO_DIGIT_CODE" type="java.lang.String"/>
+			<!--
+			User Contact Attributes Ends here 
+			-->
+			<!--
+			User Exchange Attributes Starts here 
+			-->
+			<form-property name="mailEnabled" type="java.lang.String" initial="no"/>
+			<form-property name="mailServers" type="java.util.ArrayList"/>
+			<form-property name="mailServerDNs" type="java.util.ArrayList"/>
+			<form-property name="MAIL_SERVER" type="java.lang.String"/>
+			<form-property name="mailBoxStores" type="java.util.ArrayList"/>
+			<form-property name="mailBoxStoreDNs" type="java.util.ArrayList"/>
+			<form-property name="MAIL_BOX_STORE" type="java.lang.String"/>
+			<form-property name="EMAIL_ADDRESS" type="java.lang.String" initial=""/>
+			<form-property name="MAIL_ALIAS" type="java.lang.String" initial=""/>
+			<form-property name="SIMPLE_DISPLAY_NAME" type="java.lang.String" initial=""/>
+			<form-property name="OUT_MESSAGE_SIZE" type="java.lang.String" initial=""/>
+			<form-property name="IN_MESSAGE_SIZE" type="java.lang.String" initial=""/>
+			<form-property name="submSize" type="java.lang.String" initial="default"/>
+			<form-property name="delivSize" type="java.lang.String" initial="default"/>
+			<form-property name="recipLim" type="java.lang.String" initial="default"/>
+			<form-property name="meDelivSize" type="java.lang.String" initial="default"/>
+			<form-property name="REQUIRE_AUTH" type="java.lang.Boolean" initial="false"/>
+			<form-property name="msgRestriction" type="java.lang.String" initial="all"/>
+			<form-property name="mRrecipientsSelect" type="java.lang.String"/>
+			<form-property name="mRrecipientsDisplayList" type="java.util.ArrayList"/>
+			<form-property name="mRrecipientsDNList" type="java.util.ArrayList"/>
+			<form-property name="mRrecipientsDNString" type="java.lang.String" initial=""/>
+			<form-property name="REJECT_MESSAGES_FROM" type="java.util.ArrayList"/>
+			<form-property name="ACCEPT_MESSAGES_FROM" type="java.util.ArrayList"/>
+			<form-property name="sobSelect" type="java.lang.String"/>
+			<form-property name="sobDisplayList" type="java.util.ArrayList"/>
+			<form-property name="sobDNList" type="java.util.ArrayList"/>
+			<form-property name="sobDNString" type="java.lang.String" initial=""/>
+			<form-property name="SEND_ON_BEHALF" type="java.util.ArrayList"/>
+			<form-property name="forwardToOption" type="java.lang.String" initial="forwardNone"/>
+			<form-property name="FORWARD_TO" type="java.lang.String" initial=""/>
+			<form-property name="forwardToText" type="java.lang.String" initial=""/>
+			<form-property name="DELIVER_AND_REDIRECT" type="java.lang.Boolean" initial="false"/>
+			<form-property name="RECIPIENT_LIMITS" type="java.lang.String"/>
+			<form-property name="USE_DEFAULT_STORAGE" type="java.lang.Boolean" initial="true"/>
+			<form-property name="WARN_AT" type="java.lang.String"/>
+			<form-property name="PROHIBIT_SEND_MESSAGES_AT" type="java.lang.String"/>
+			<form-property name="PROHIBIT_SEND_REC_MESSAGES_AT" type="java.lang.String"/>
+			<form-property name="PERMANENT_DELETION" type="java.lang.String"/>
+			<form-property name="keepDelItemsDays" type="java.lang.String" initial="0"/>
+			<form-property name="KEEP_DELETED_ITEMS" type="java.lang.Long" initial="0"/>
+			<form-property name="HIDDEN_TO_ADDRESSLISTS" type="java.lang.Boolean" initial="false"/>
+			<form-property name="OMA" type="java.lang.String" initial="0"/>
+			<form-property name="omaccess" type="java.lang.String" initial="omaEnable"/>
+			<form-property name="uis" type="java.lang.String" initial="uisEnable"/>
+			<form-property name="updNotify" type="java.lang.String" initial="updNotifyEnable"/>
+			<form-property name="PROTOCOL_SETTINGS" type="java.util.ArrayList"/>
+			<form-property name="owaccess" type="java.lang.String" initial="owaEnable"/>
+			<form-property name="pop" type="java.lang.String" initial="popEnable"/>
+			<form-property name="imap" type="java.lang.String" initial="imapEnable"/>
+			<form-property name="ME_MAIL_ALIAS" type="java.lang.String" initial=""/>
+			<form-property name="TARGET_ADDRESS" type="java.lang.String" initial=""/>
+			<form-property name="ME_SIMPLE_DISPLAY_NAME" type="java.lang.String" initial=""/>
+			<form-property name="ME_HIDDEN_TO_ADDRESSLISTS" type="java.lang.Boolean" initial="false"/>
+			<form-property name="ME_IN_MESSAGE_SIZE" type="java.lang.String" initial=""/>
+			<form-property name="meMsgRestriction" type="java.lang.String" initial="all"/>
+			<form-property name="meMRrecipientsSelect" type="java.lang.String"/>
+			<form-property name="meMRrecipientsDisplayList" type="java.util.ArrayList"/>
+			<form-property name="meMRrecipientsDNList" type="java.util.ArrayList"/>
+			<form-property name="meMRrecipientsDNString" type="java.lang.String" initial=""/>
+			<form-property name="msExchAdminGroupDisplayList" type="java.util.ArrayList"/>
+			<form-property name="msExchAdminGroupDNList" type="java.util.ArrayList"/>
+			<form-property name="MS_EXCH_ADMIN_GROUP" type="java.lang.String"/>
+			<form-property name="ME_REQUIRE_AUTH" type="java.lang.Boolean" initial="false"/>
+			<form-property name="MAPI_RECIPIENT" type="java.lang.String"/>
+			<form-property name="INTERNET_ENCODING" type="java.lang.String"/>
+			<form-property name="proxyAddress" type="java.util.ArrayList"/>
+			<form-property name="emailProxyAddresses" type="java.lang.String" initial=""/>
+			<form-property name="meProxyAddress" type="java.util.ArrayList"/>
+			<form-property name="meEmailProxyAddresses" type="java.lang.String" initial=""/>
+			<form-property name="EMAIL_PROXY_ADDRESSES" type="java.util.ArrayList"/>
+			<form-property name="INCLUDE_POLICIES" type="java.lang.Boolean" initial="true"/>
+			<form-property name="ME_INCLUDE_POLICIES" type="java.lang.Boolean" initial="true"/>
+			<form-property name="MS_EXCH_EXCLUDE_POLICIES" type="java.lang.String"/>
+			<!--
+			User Exchange Attributes Ends here 
+			-->
+			<!--
+			User Terminal Attributes starts here 
+			-->
+			<form-property name="TS_PROFILE_PATH" type="java.lang.String" initial=""/>
+			<form-property name="TS_HOME_DIRECTORY" type="java.lang.String" initial=""/>
+			<form-property name="TS_HOME_DRIVE" type="java.lang.String" initial="Z:"/>
+			<form-property name="TS_REMOTE_HOME_DIRECTORY" type="java.lang.String" initial="0"/>
+			<form-property name="tsHomeDriveList" type="java.util.ArrayList"/>
+			<form-property name="localTsHomeDirectory" type="java.lang.String" initial=""/>
+			<form-property name="networkTsHomeDirectory" type="java.lang.String" initial=""/>
+			<form-property name="TS_ALLOW_LOGON" type="java.lang.String" initial="1"/>
+			<form-property name="tsAllowLogOn" type="java.lang.Boolean" initial="true"/>
+			<form-property name="TS_INHERIT_INITIAL_PROGRAM" type="java.lang.String" initial="1"/>
+			<form-property name="tsInheritInitial" type="java.lang.Boolean" initial="false"/>
+			<form-property name="TS_INITIAL_PROGRAM" type="java.lang.String" initial=""/>
+			<form-property name="TS_WORKING_DIRECTORY" type="java.lang.String" initial=""/>
+			<form-property name="TS_DC_DRIVES" type="java.lang.String" initial="1"/>
+			<form-property name="tsDcDrives" type="java.lang.Boolean" initial="true"/>
+			<form-property name="TS_DC_PRINTERS" type="java.lang.String" initial="1"/>
+			<form-property name="tsDcPrinters" type="java.lang.Boolean" initial="true"/>
+			<form-property name="TS_DC_DEFAULT_PRINTER" type="java.lang.String" initial="1"/>
+			<form-property name="tsDcDedaultPrinter" type="java.lang.Boolean" initial="true"/>
+			<form-property name="TS_END_DISCONNECTION" type="java.lang.Long" initial="0"/>
+			<form-property name="disconnectionValues" type="java.util.ArrayList"/>
+			<form-property name="disconnectionLabel" type="java.util.ArrayList"/>
+			<form-property name="TS_ACTIVE_SESSION" type="java.lang.Long" initial="0"/>
+			<form-property name="activeSessionValues" type="java.util.ArrayList"/>
+			<form-property name="activeSessionLabel" type="java.util.ArrayList"/>
+			<form-property name="TS_IDLE_SESSION" type="java.lang.Long" initial="0"/>
+			<form-property name="idleSessionValues" type="java.util.ArrayList"/>
+			<form-property name="idleSessionLabel" type="java.util.ArrayList"/>
+			<form-property name="TS_BROKEN_TIMEOUT" type="java.lang.String" initial="0"/>
+			<form-property name="TS_RECONNECT" type="java.lang.String" initial="0"/>
+			<form-property name="TS_SHADOWING" type="java.lang.String" initial="1"/>
+			<form-property name="TS_MCB_PHONE_NUMBER" type="java.lang.String" initial=""/>
+			<form-property name="TS_MCB_SETTINGS" type="java.lang.String" initial="0"/>
+			<!--
+			User Terminal Attributes ends here 
+			-->
+			<!--
+			Properties for Additional LDAP Attributes starts here 
+			-->
+			<form-property name="CUSTOM_ATTRIB_NAME" type="java.lang.String[]"/>
+			<form-property name="CUSTOM_ATTRIB_VALUE" type="java.lang.String[]"/>
+			<form-property name="CUSTOM_ID_VS_VALUE" type="java.util.Hashtable"/>
+			<form-property name="EMPLOYEE_ID" type="java.lang.String" initial=""/>
+			<form-property name="EMPLOYEE_NUMBER" type="java.lang.String" initial=""/>
+			<form-property name="MACRO_ID_VS_LDAP" type="org.json.JSONObject"/>
+			<form-property name="MACRO_LDAP_VS_VALUE" type="org.json.JSONObject"/>
+			<!--
+			Properties for Additional LDAP Attributes ends here 
+			-->
+		</form-bean>
+		<!--Self Update Bean Ends here-->
+		<!--Reports Bean Starts here-->
+		<form-bean name="ReportBean" type="com.adventnet.sym.adsm.common.webclient.reports.ReportBean">
+			<form-property name="domainList" type="java.util.ArrayList"/>
+			<form-property name="reportId" type="java.lang.Integer"/>
+			<form-property name="previousReportId" type="java.lang.Integer"/>
+			<form-property name="tile" type="java.lang.String"/>
+			<form-property name="ascending" type="java.lang.String" initial="true"/>
+			<form-property name="RANGE" type="java.lang.Integer" initial="25"/>
+			<form-property name="FROM_INDEX" type="java.lang.Long" initial="1"/>
+			<form-property name="TO_INDEX" type="java.lang.Long" initial="25"/>
+			<form-property name="PAGE_NUMBER" type="java.lang.String" initial="1"/>
+			<form-property name="attributeId" type="java.lang.Integer"/>
+			<form-property name="searchString" type="java.lang.String" initial=""/>
+			<form-property name="inputParams" type="java.util.HashMap"/>
+			<form-property name="selectedUsers" type="java.util.ArrayList"/>
+			<form-property name="rejectedUsers" type="java.util.ArrayList"/>
+			<form-property name="selectAllUsers" type="java.lang.String" initial="false"/>
+			<form-property name="dnDomainNameMap" type="java.util.Hashtable"/>
+			<form-property name="domains" type="java.lang.String[]"/>
+			<form-property name="domainOUList" type="java.util.Hashtable"/>
+			<form-property name="mgmtReportId" type="java.lang.Integer"/>
+			<form-property name="menus" type="java.util.ArrayList"/>
+			<form-property name="menuId" type="java.lang.Long"/>
+			<form-property name="reportActions" type="java.util.ArrayList"/>
+			<form-property name="modifyResultColumn" type="java.lang.String"/>
+			<form-property name="selectedOUList" type="java.util.ArrayList"/>
+			<form-property name="domainName" type="java.lang.String"/>
+			<form-property name="defaultNamingContext" type="java.lang.String"/>
+			<form-property name="selectedComputers" type="java.util.ArrayList"/>
+			<form-property name="invalidCSVComputers" type="java.util.ArrayList"/>
+			<form-property name="validCSVComputers" type="java.util.ArrayList"/>
+			<form-property name="importedCSVList" type="java.util.ArrayList"/>
+			<form-property name="importCSVStatus" type="java.lang.String"/>
+			<form-property name="installWith" type="java.lang.String"/>
+			<form-property name="compTable" type="java.util.Hashtable"/>
+			<form-property name="preSelectedComputers" type="java.util.ArrayList"/>
+			<form-property name="machineCount" type="java.lang.Integer" initial="-1"/>
+			<form-property name="installAction" type="java.lang.String"/>
+			<form-property name="preInstallAction" type="java.lang.String"/>
+			<form-property name="preStop" type="java.lang.String" initial="false"/>
+			<form-property name="ginaTile" type="java.lang.String"/>
+			<form-property name="CHECKEDDN" type="java.util.ArrayList"/>
+			<form-property name="searchPattern" type="java.lang.String"/>
+			<form-property name="TotalList" type="java.util.ArrayList"/>
+			<form-property name="EXCLUDE_DISABLED_USER" type="java.lang.String"/>
+			<form-property name="EXCLUDE_SMARTCARD_USER" type="java.lang.String"/>
+			<form-property name="browsefile" type="org.apache.struts.upload.FormFile"/>
+			<form-property name="SEARCH_PATTERN" type="java.lang.String"/>
+			<form-property name="EXS_DESCRIPTION" type="java.lang.String"/>
+			<form-property name="EXS_LOGO_PATH" type="org.apache.struts.upload.FormFile"/>
+			<form-property name="EXS_LOGO_IN_ALL_HEADER" type="java.lang.String" initial="false"/>
+			<form-property name="SELECT_FULLY_ENROLLED_USERS" type="java.lang.Boolean" initial="true"/>
+			<form-property name="SELECT_PARTIALLY_ENROLLED_USERS" type="java.lang.Boolean" initial="true"/>
+		</form-bean>
+		<!--Reports Bean Ends here-->
+		<form-bean name="ADMPRoleBean" type="org.apache.struts.validator.DynaValidatorForm">
+			<form-property name="userActions" type="java.lang.String[]"/>
+			<form-property name="userActionValues" type="java.lang.String" initial="false"/>
+			<form-property name="roleID" type="java.lang.Long" initial="0"/>
+		</form-bean>
+		<form-bean name="ADMPUserBean" type="org.apache.struts.validator.DynaValidatorForm">
+			<form-property name="operation" type="java.lang.String"/>
+			<form-property name="adminCredential" type="java.lang.String" initial="true"/>
+			<form-property name="enableSelfServiceportal" type="java.lang.String" initial="true"/>
+			<form-property name="roleId" type="java.lang.String"/>
+			<form-property name="roleNameString" type="java.lang.String"/>
+			<form-property name="roleName" type="java.lang.String"/>
+			<form-property name="userDN" type="java.lang.String"/>
+			<form-property name="userNameString" type="java.lang.String"/>
+			<form-property name="userName" type="java.lang.String"/>
+			<form-property name="domainName" type="java.lang.String"/>
+			<form-property name="loginID" type="java.lang.Long"/>
+			<form-property name="domainOUList" type="java.util.Hashtable"/>
+		</form-bean>
+		<!-- Restricted Users bean starts -->
+		<form-bean name="RestrictedBean" type="com.adventnet.sym.adsm.common.webclient.reports.ReportBean">
+			<form-property name="domainList" type="java.util.ArrayList"/>
+			<form-property name="reportId" type="java.lang.Integer"/>
+			<form-property name="previousReportId" type="java.lang.Integer"/>
+			<form-property name="tile" type="java.lang.String"/>
+			<form-property name="ascending" type="java.lang.String" initial="true"/>
+			<form-property name="RANGE" type="java.lang.Integer" initial="25"/>
+			<form-property name="FROM_INDEX" type="java.lang.Long" initial="1"/>
+			<form-property name="TO_INDEX" type="java.lang.Long" initial="25"/>
+			<form-property name="PAGE_NUMBER" type="java.lang.String" initial="1"/>
+			<form-property name="attributeId" type="java.lang.Integer"/>
+			<form-property name="searchString" type="java.lang.String" initial=""/>
+			<form-property name="inputParams" type="java.util.HashMap"/>
+			<form-property name="selectedUsers" type="java.util.ArrayList"/>
+			<form-property name="rejectedUsers" type="java.util.ArrayList"/>
+			<form-property name="selectAllUsers" type="java.lang.String" initial="false"/>
+			<form-property name="dnDomainNameMap" type="java.util.Hashtable"/>
+			<form-property name="domains" type="java.lang.String[]"/>
+			<form-property name="domainOUList" type="java.util.Hashtable"/>
+			<form-property name="selectedOUList" type="java.util.ArrayList"/>
+			<form-property name="domainName" type="java.lang.String"/>
+			<form-property name="defaultNamingContext" type="java.lang.String"/>
+			<form-property name="SEARCH_PATTERN" type="java.lang.String"/>
+			<form-property name="EXCLUDE_DISABLED_USER" type="java.lang.String"/>
+			<form-property name="domainDisplayName" type="java.lang.String"/>
+			<form-property name="previousDomainName" type="java.lang.String"/>
+		</form-bean>
+		<!-- Restricted Users bean ends here-->
+	</form-beans>
+	<!--End of Form Bean Definitions-->
+	<!--Start of Action Mapping Definitions-->
+	<action-mappings>
+	
+         	<action path="/Unauthorized" forward="/adsf/jsp/common/IPRestriction.jsp"/>
+
+		<action path="/AccountSession" forward="/jsp/SessionExpire.jsp"/>
+		<action path="/SecureLinkMFAResponse" forward="/jsp/SecureLinkMFAResponse.jsp"/>
+		<action path="/showLogin" forward="/jsp/showLogin.jsp"/>
+		<action path="/adminLogin" forward="/jsp/showLogin.jsp?type=adminLogin"/>
+		<action path="/authorization" forward="/jsp/showLogin.jsp?action=authorization"/>
+		<action path="/LicenseError" forward="/jsp/tabcomponent/LicenseError.jsp"/>
+		<action path="/EmpSearch" type="com.adventnet.sym.adsm.common.webclient.api.EmployeeSearch" parameter="operation" validate="false" scope="session">
+			<forward name="employeeSearchResult" path="EmpSearchResultUnAuth"/>
+		</action>
+		<action path="/UnAuthAction" type="com.adventnet.sym.adsm.common.webclient.util.UnAuthUtilAction" parameter="methodToCall" validate="false">
+			<forward name="SearchField" path="/jsp/EmployeeSearch.jsp"/>
+		</action>
+		<action path="/ServiceUnAvailable" type="com.adventnet.sym.adsm.common.webclient.selfservice.ServiceUnAvailable" validate="false">
+			<forward name="ServiceUnAvailable" path="/jsp/selfservice/ServiceUnAvailable.jsp"/>
+		</action>
+		<action path="/AgentStatusUpdate" forward="/jsp/configuration/AgentStatus.jsp" scope="session" name="LoginBean" validate="false"/>
+		<action path="/AgentPasswordSelfService" forward="/jsp/AgentPasswordSelfservice.jsp"/>
+		<action path="/MachineMFAResponse" forward="/jsp/MachineMFAResponse.jsp"/>
+		<action path="/CheckEnrollment" type="com.adventnet.sym.adsm.common.webclient.configuration.EnrollmentReminderAction" parameter="methodToCall"/>
+		<action path="/errorPage" forward="/jsp/GlobalError.jsp"/>
+		<action path="/404" forward="/jsp/Exceptions.jsp"/>
+		<action path="/logout" forward="/jsp/logout.jsp"/>
+		<action path="/OrgChartLink" forward="/jsp/OrgChartLink.jsp"/>
+		<action path="/LanguageList" forward="/jsp/common/LanguageList.jsp"/>
+		<action path="/LiveChat" forward="/adsf/jsp/common/LiveChat.jsp"/>
+		<action path="/accessDenied" forward = "/jsp/AccessDenied.jsp"/>
+		<action path="/samlError" forward = "/jsp/SamlIdPError.jsp"/>
+		<action path="/EPMFAErrorPage" forward = "/jsp/endpoint/Error.jsp"/>
+		<!-- ADS Struts configuration started-->
+		<!--JumpTo Action-->
+		<action path="/WC/JumpToAction" type="com.manageengine.ads.fw.util.jumpto.JumpToAction" parameter="mTCall" scope="request"/>
+		<action path="/JumpToAction" type="com.manageengine.ads.fw.util.jumpto.JumpToAction" parameter="mTCall" scope="request"/>
+		<action path="/AppsPane" type="com.manageengine.ads.fw.appspane.AppsPaneAction" parameter="mTCall" scope="request"/>
+		<action path="/FetchEvents" type="com.manageengine.ads.fw.dbsync.DistributionAction" parameter="operation" validate="false" scope="session"/>
+		<action path="/Synchronize" type="com.manageengine.ads.fw.dbsync.DistributionAction" parameter="operation" validate="false" scope="session"/>
+		<action path="/SSLAction" type="com.manageengine.ads.fw.ssl.SSLAction" parameter="mTCall" scope="request"/>
+		<action path="/SmartCard" type="com.manageengine.ads.fw.authentication.smartcard.SmartCardAction" parameter="mTCall" scope="request" name="SmartCardForm"/>
+		<action path="/IPRestriction" type="com.manageengine.ads.fw.iprestriction.IPRestrictionAction" parameter="mTCall" scope="request"/>
+		<action path="/METrack" type="com.manageengine.ads.fw.metrack.METrackAction" parameter="mTCall" scope="request"/>
+		<action path="/LogForwardConfig" type="com.manageengine.ads.fw.logforward.LogForwardConfigAction" parameter="mTCall"/>
+		<action path="/HACluster" type="com.manageengine.ads.fw.ha.HAAction" parameter="mTCall" />
+		<action path="/WC/FeedbackAction" type="com.manageengine.ads.fw.feedback.FeedbackAction" parameter="mTCall"/>
+		<!-- Mail Config API-->
+		<action path="/WC/MailSettings" type="com.manageengine.ads.fw.mail.MailSettingsAction" parameter="mTCall"/>
+		<!-- ADS Struts configuration End-->
+	</action-mappings>
+	<!--End of Action Mapping Definitions -->
+	<plug-in className="org.apache.struts.tiles.TilesPlugin">
+		<set-property property="definitions-config" value="/WEB-INF/mobile/tiles-defns.xml"/>
+		<set-property property="moduleAware" value="true"/>
+	</plug-in>
+</struts-config>

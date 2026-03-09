@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- $Id: dynamic-value-handlers.xml,v 1.4 2007/01/12 10:09:07 vinod Exp $ -->
+<dynamic-value-handlers>
+
+<RowTransformer tablename="JoinRelCriteria" classname="com.adventnet.persistence.xml.JoinRelCriteriaValueTransformer" />
+
+    <DynamicValueHandler tablename="DominantTableConfig" columnname="DOMINANTTABLEID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="TABLE_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="TableDetails"/>
+            <DVPHParameter name="referred-column" value="TABLE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="PersonalityConfiguration" columnname="DOMINANTTABLEID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="TABLE_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="TableDetails"/>
+            <DVPHParameter name="referred-column" value="TABLE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="ConstituentTable" columnname="TABLEID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="TABLE_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="TableDetails"/>
+            <DVPHParameter name="referred-column" value="TABLE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="ConstituentTable" columnname="FKCONSTRAINT_ID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="CONSTRAINT_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="ConstraintDefinition"/>
+            <DVPHParameter name="referred-column" value="CONSTRAINT_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="AaaDefaultUserGroup" columnname="DEFAULT_GROUP_ID" class="com.adventnet.persistence.xml.SQLDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="LOGIN_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="AaaUser"/>
+            <DVPHParameter name="referred-column" value="USER_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="AaaUserGroup" columnname="GROUPID" class="com.adventnet.persistence.xml.SQLDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="LOGIN_NAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="AaaUser"/>
+            <DVPHParameter name="referred-column" value="USER_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="Bean" columnname="MODULE_ID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="MODULENAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="Module"/>
+            <DVPHParameter name="referred-column" value="MODULE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="Service" columnname="MODULE_ID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="MODULENAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="Module"/>
+            <DVPHParameter name="referred-column" value="MODULE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+    <DynamicValueHandler tablename="ModuleContext" columnname="MODULE_ID" class="com.adventnet.persistence.xml.SBCacheDynamicValueHandler">
+        <DVPHParameterList>
+            <DVPHParameter name="criteria-column" value="MODULENAME"/>
+            <DVPHParameter name="criteria-comparator" value="equals"/>
+            <DVPHParameter name="referred-table" value="Module"/>
+            <DVPHParameter name="referred-column" value="MODULE_ID"/>
+        </DVPHParameterList>
+    </DynamicValueHandler>
+
+	<RowTransformer tablename="Module" classname="com.adventnet.persistence.xml.ModuleTableRowTransformer"/>
+</dynamic-value-handlers>
+

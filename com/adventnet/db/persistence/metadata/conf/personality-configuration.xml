@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- $Id: personality-configuration.xml,v 1.6 2006/01/23 04:12:01 vinod Exp $ -->
+<personality-configuration>
+    <DominantTableConfig dominanttableid="SelectQuery" nonindexlimit="20" isindexed="false">
+        <PersonalityConfiguration personalityid="PersonalityConfiguration:personalityid:UVH@30149135" 
+            personalityname="SelectQuery" modulename="Persistence" dominanttableid="SelectQuery" 
+            description="The Personality Defn for the SelectQuery related tables">
+            
+            <ConstituentTable tableid="SelectQuery"        mandatory="true"  
+                tableindex="0"/>
+            <ConstituentTable tableid="SelectTable"        mandatory="true"  
+                tableindex="1" fkconstraint_id="Table_FK"/>
+            <ConstituentTable tableid="SelectColumn"       mandatory="false" 
+                tableindex="2" fkconstraint_id="Table_FK1"/>
+            <ConstituentTable tableid="JoinTable"          mandatory="false" 
+                tableindex="3" fkconstraint_id="Join_FK"/>
+            <ConstituentTable tableid="JoinColumns"        mandatory="false" 
+                tableindex="4" fkconstraint_id="Join_Cols_FK"/>
+            <ConstituentTable tableid="Criteria"           mandatory="false" 
+                tableindex="5" fkconstraint_id="Criteria_FK"/>
+            <ConstituentTable tableid="RelationalCriteria" mandatory="false" 
+                tableindex="6" fkconstraint_id="Rel_Criteria_FK"/>
+            <ConstituentTable tableid="SortColumn"         mandatory="false" 
+                tableindex="7" fkconstraint_id="SortCol_FK"/>
+        </PersonalityConfiguration>
+    </DominantTableConfig>
+    
+    <DominantTableConfig dominanttableid="Bean" nonindexlimit="20" isindexed="false">
+        <PersonalityConfiguration personalityid="PersonalityConfiguration:personalityid:UVH@30148888" 
+            personalityname="Bean" modulename="Persistence" dominanttableid="Bean" 
+            description="The Personality Defn for Bean and its Extended tables">
+            
+            <ConstituentTable tableid="Bean" mandatory="true" tableindex="0"/>
+			<ConstituentTable tableid="BeanInterceptor" mandatory="false" tableindex="1" fkconstraint_id="BeanInterceptor_FK"/>
+			<ConstituentTable tableid="BeanProperties" mandatory="false" tableindex="2" fkconstraint_id="BeanProperties_FK"/>
+
+        </PersonalityConfiguration>
+    </DominantTableConfig>
+    
+    <DominantTableConfig dominanttableid="Service" nonindexlimit="20" isindexed="false">
+        <PersonalityConfiguration personalityid="PersonalityConfiguration:personalityid:UVH@30149999" 
+            personalityname="Service" modulename="Persistence" dominanttableid="Service" 
+            description="The Personality Defn for Service and its Extended tables">
+            
+            <ConstituentTable tableid="Service" mandatory="true" tableindex="0"/>
+			<ConstituentTable tableid="ServiceProperties" mandatory="false" tableindex="1" fkconstraint_id="ServiceProperties_FK"/>
+        </PersonalityConfiguration>
+    </DominantTableConfig>
+    
+    <DominantTableConfig dominanttableid="DataSource" nonindexlimit="20" isindexed="false">
+        <PersonalityConfiguration personalityid="PersonalityConfiguration:personalityid:UVH@30151111" 
+            personalityname="DataSource" modulename="Persistence" dominanttableid="DataSource" 
+            description="The Personality Defn for DataSource and its Extended tables">
+            
+            <ConstituentTable tableid="DataSource" mandatory="true" tableindex="0"/>
+            <ConstituentTable tableid="DBAdapter" mandatory="false" tableindex="1" fkconstraint_id="DBAdapter_FK1"/>
+        </PersonalityConfiguration>
+    </DominantTableConfig>
+</personality-configuration>
+

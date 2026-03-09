@@ -1,0 +1,45 @@
+package com.manageengine.ads.fw.common.adsync.constants;
+
+public final class ADSyncConstants {
+   public static final String DISTINGUISHED_NAME = "DISTINGUISHED_NAME";
+   public static final String DISTINGUISHED_NAME_LDAP = "distinguishedName";
+   public static final String DOMAIN_CONTROLLER_NAME = "DOMAIN_CONTROLLER_NAME";
+   public static final String DISPLAY_NAME = "DISPLAY_NAME";
+   public static final String OBJECT_GUID_LDAP = "objectGUID";
+   public static final String UNIQUE_ID = "UNIQUE_ID";
+   public static final String OBJECT_GUID = "OBJECT_GUID";
+   public static final String IS_DELETED = "isDeleted";
+   public static final String HYPHEN = "-";
+   public static final String LAST_LOGON_LDAP = "lastLogon";
+   public static final String LAST_LOGON_TIMESTAMP_LDAP = "lastLogonTimestamp";
+   public static final String BAD_PASSWORD_TIME_LDAP = "badPasswordTime";
+   public static final String PWD_LAST_SET_LDAP = "pwdLastSet";
+   public static final String LAST_LOGON = "LAST_LOGON_TIME";
+   public static final String LAST_LOGON_TIMESTAMP = "LAST_LOGON_TIMESTAMP";
+   public static final String BAD_PASSWORD_TIME = "BAD_PASSWORD_TIME";
+   public static final String LOGON_COUNT_LDAP = "logonCount";
+   public static final String BAD_PWD_COUNT_LDAP = "badPwdCount";
+   public static final String UNIQUE_ID_LDAP = "unique_id";
+   public static final String OBJECT_TYPEID = "objectType";
+   public static final String UVH_TABLE_NAME = "tableName";
+   public static final String MSSQL_TEMP = "MSSQL_TEMP";
+   public static final String LOGON_COUNT = "LOGON_COUNT";
+   public static final String BAD_PASSWORD_COUNT = "BAD_PASSWORD_COUNT";
+   public static final String USER_OBJECT = "user";
+   public static final String COMPUTER_OBJECT = "computer";
+   public static final String CONTACT_OBJECT = "contact";
+   public static final String OU_OBJECT = "organizationalUnit";
+   public static final String OTHER_OBJECT = "other";
+   public static final String GROUP_OBJECT = "group";
+   public static final String MSSQL = "mssql";
+   public static final String MYSQL = "mysql";
+   public static final String POSTGRES = "postgres";
+   public static final String DEFAULT_NAMING_CONTEXT = "DEFAULT_NAMING_CONTEXT";
+   public static final String DOMAIN_DNS_NAME = "DOMAIN_DNS_NAME";
+   public static final String TABLE_NAME = "TABLE_NAME";
+   public static final String DEFAULT_NC_VS_DOMAIN = "DefaultNamingContextVsDomainName";
+   public static final String DOMAIN_NAME_VS_DNS = "DomainNameVsDomainDNS";
+   public static final String OBJECT_ID = "OBJECT_ID";
+   public static final String FOREST_ID = "FOREST_ID";
+   public static final String DOMAIN_CONTROLLER_LIST = "DOMAIN_CONTROLLER_LIST";
+}

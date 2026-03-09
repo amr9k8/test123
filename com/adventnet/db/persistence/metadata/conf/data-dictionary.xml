@@ -1,0 +1,2335 @@
+<?xml version="1.0"?>
+<!DOCTYPE data-dictionary SYSTEM "data-dictionary.dtd">
+<!-- $Id$ -->
+<data-dictionary name="Persistence">
+
+    <table name="DominantTableConfig">
+        <columns>
+            <column name="DOMINANTTABLEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="ISINDEXED">
+                <data-type>BOOLEAN</data-type>
+                <default-value>false</default-value>
+                <nullable>false</nullable>
+            </column>
+            <column name="NONINDEXLIMIT">
+                <data-type>INTEGER</data-type>
+                <default-value>10</default-value>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="DominantTableConfig_PK">
+            <primary-key-column>DOMINANTTABLEID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="DominantTableConfig_FK" reference-table-name="TableDetails">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>DOMINANTTABLEID</fk-local-column>
+                        <fk-reference-column>TABLE_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-RESTRICT</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="PersonalityConfiguration">
+        <columns>
+            <column name="PERSONALITYID">
+                <data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>PersonalityConfiguration.PERSONALITYID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="PERSONALITYNAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="DOMINANTTABLEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="MODULENAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="DESCRIPTION">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+
+        <primary-key name="PersonalityConfiguration_PK">
+            <primary-key-column>PERSONALITYID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="PersonalityConfiguration_FK" reference-table-name="DominantTableConfig">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>DOMINANTTABLEID</fk-local-column>
+                        <fk-reference-column>DOMINANTTABLEID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="PersonalityConfiguration_UK0">
+                <unique-key-column>PERSONALITYNAME</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="ConstituentTable">
+        <columns>
+            <column name="PERSONALITYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEINDEX">
+                <data-type>INTEGER</data-type>
+            </column>
+            <column name="MANDATORY">
+                <data-type>BOOLEAN</data-type>
+                <default-value>true</default-value>
+                <nullable>false</nullable>
+            </column>
+            <column name="FKCONSTRAINT_ID">
+                <data-type>BIGINT</data-type>
+            </column>
+        </columns>
+
+        <primary-key name="ConstituentTable_PK">
+            <primary-key-column>PERSONALITYID</primary-key-column>
+            <primary-key-column>TABLEID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="ConstituentTable_PC_FK1" reference-table-name="PersonalityConfiguration">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>PERSONALITYID</fk-local-column>
+                        <fk-reference-column>PERSONALITYID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+
+            <foreign-key name="ConstituentTable_PC_FK2" reference-table-name="TableDetails">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>TABLEID</fk-local-column>
+                        <fk-reference-column>TABLE_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-RESTRICT</fk-constraints>
+            </foreign-key>
+
+            <foreign-key name="ConstituentTable_PC_FK3" reference-table-name="ConstraintDefinition">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>FKCONSTRAINT_ID</fk-local-column>
+                        <fk-reference-column>CONSTRAINT_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-RESTRICT</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="SelectQuery">
+
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>SelectQuery.QUERYID</generator-name>
+                </uniquevalue-generation>
+            </column>
+
+            <column name="STARTINDEX">
+                <data-type>INTEGER</data-type>
+            </column>
+            <column name="NUMOFOBJECTS">
+                <data-type>INTEGER</data-type>
+            </column>
+        </columns>
+
+        <primary-key name="QUERY_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+        </primary-key>
+
+    </table>
+
+    <table name="SelectTable">
+
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLENAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="Table_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Table_FK" reference-table-name="SelectQuery" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="JoinTable">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="REFERENCEDTABLE">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="JOINTYPE">
+                <data-type>INTEGER</data-type>
+            </column>
+            <column name="JOINORDER">
+                <data-type>INTEGER</data-type>
+            </column>
+        </columns>
+
+        <primary-key name="Join_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Join_FK" reference-table-name="SelectTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+
+    </table>
+
+    <table name="JoinColumns">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="BASETABLECOLUMN">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="REFERENCEDTABLECOLUMN">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="Join_Col_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+            <primary-key-column>BASETABLECOLUMN</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Join_Cols_FK" reference-table-name="JoinTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="JoinCriteria">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>JoinCriteria.CRITERIAID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="LOGICALREPRESENTATION">
+                <data-type>CHAR</data-type>
+                <max-size>4000</max-size>
+            </column>
+        </columns>
+
+        <primary-key name="JoinCriteria_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="JoinCriteria_FK" reference-table-name="SelectQuery">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+
+    </table>
+
+    <table name="JoinRelCriteria">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="RELATIONALCRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="COLUMNNAME">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="COMPARATOR">
+                <data-type>INTEGER</data-type>
+            </column>
+            <column name="VALUE">
+                <data-type>CHAR</data-type>
+                <max-size>3500</max-size>
+            </column>
+            <column name="CASESENSITIVE">
+                <data-type>BOOLEAN</data-type>
+                <default-value>true</default-value>
+                <nullable>false</nullable>
+            </column>
+	    <column name="VALUE_DATATYPE">
+		<data-type>CHAR</data-type>
+		<max-size>30</max-size>
+		<nullable>true</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="JoinRelCriteria_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+            <primary-key-column>RELATIONALCRITERIAID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="JoinRelCriteria_FK" reference-table-name="JoinCriteria">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>CRITERIAID</fk-local-column>
+                        <fk-reference-column>CRITERIAID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="JoinRelCriteria_FK2" reference-table-name="SelectTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+
+        </foreign-keys>
+
+    </table>
+
+    <table name="SelectColumn">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="COLUMNINDEX">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="COLUMNALIAS">
+                <data-type>CHAR</data-type>
+                <max-size>300</max-size>
+            </column>
+            <column name="COLUMNNAME">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="TableCol_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+            <primary-key-column>COLUMNINDEX</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Table_FK1" reference-table-name="SelectTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+
+    </table>
+
+    <table name="SortColumn">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="SORTINDEX">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="COLUMNNAME">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="COLUMNALIAS">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="ASCENDING_ORDER">
+                <data-type>BOOLEAN</data-type>
+            </column>
+            <column name="ISNULLSFIRST">
+                <data-type>BOOLEAN</data-type>
+            </column>
+        </columns>
+
+        <primary-key name="SortCol_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+            <primary-key-column>SORTINDEX</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="SortCol_FK" reference-table-name="SelectTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+
+    </table>
+
+    <table name="Criteria">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>Criteria.CRITERIAID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="LOGICALREPRESENTATION">
+                <data-type>CHAR</data-type>
+                <max-size>4000</max-size>
+            </column>
+             <column name="IS_EXPRESSION_PARAM">
+                <data-type>BOOLEAN</data-type>
+                <default-value>false</default-value>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="Criteria_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Criteria_FK" reference-table-name="SelectQuery" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+
+    </table>
+
+    <table name="RelationalCriteria">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="RELATIONALCRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="COLUMNNAME">
+                <data-type>CHAR</data-type>
+            </column>
+            <column name="COMPARATOR">
+                <data-type>INTEGER</data-type>
+            </column>
+            <column name="VALUE">
+                <data-type>CHAR</data-type>
+                <max-size>3500</max-size>
+            </column>
+            <column name="CASESENSITIVE">
+                <data-type>BOOLEAN</data-type>
+                <default-value>true</default-value>
+                <nullable>false</nullable>
+            </column>
+	    <column name="VALUE_DATATYPE">
+		<data-type>CHAR</data-type>
+		<max-size>30</max-size>
+		<nullable>true</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="Rel_Crit_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+            <primary-key-column>RELATIONALCRITERIAID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="Rel_Criteria_FK" reference-table-name="Criteria" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>CRITERIAID</fk-local-column>
+                        <fk-reference-column>CRITERIAID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="Rel_Criteria_FK2" reference-table-name="SelectTable" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+
+        </foreign-keys>
+
+    </table>
+    
+     <table name="Expression">
+        <columns>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>Expression.EXPRESSION_ID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="ROOT_EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="EXPRESSION_NAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+        	<column name="VALUE_TYPE">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="Expression_PK">
+            <primary-key-column>EXPRESSION_ID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="Expression_FK1" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>ROOT_EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="FunctionParams">
+        <columns>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="PARAM_INDEX">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="PARAM_VALUE">
+                <data-type>CHAR</data-type>
+                <max-size>255</max-size>
+            </column>
+            <column name="VALUE_TYPE">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="FunctionParams_PK">
+            <primary-key-column>EXPRESSION_ID</primary-key-column>
+            <primary-key-column>PARAM_INDEX</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="FunctionParams_FK1" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="OperationParams">
+        <columns>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="LVALUE">
+                <data-type>CHAR</data-type>
+                <max-size>255</max-size>
+            </column>
+            <column name="LVALUE_TYPE">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="RVALUE">
+                <data-type>CHAR</data-type>
+                <max-size>255</max-size>
+            </column>
+            <column name="RVALUE_TYPE">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="OperationParams_PK">
+            <primary-key-column>EXPRESSION_ID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="OperationParams_FK1" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="SelCol_Expression">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="COLUMNINDEX">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="SelCol_Expression_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+            <primary-key-column>COLUMNINDEX</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="SelCol_Expression_FK1" reference-table-name="SelectColumn">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>COLUMNINDEX</fk-local-column>
+                        <fk-reference-column>COLUMNINDEX</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="SelCol_Expression_FK2" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="RelCri_Expression">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="RELATIONALCRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="RelCri_Expression_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+            <primary-key-column>RELATIONALCRITERIAID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="RelCri_Expression_FK1" reference-table-name="RelationalCriteria">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>CRITERIAID</fk-local-column>
+                        <fk-reference-column>CRITERIAID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>RELATIONALCRITERIAID</fk-local-column>
+                        <fk-reference-column>RELATIONALCRITERIAID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="RelCri_Expression_FK2" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="JoinRelCri_Expression">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="CRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="RELATIONALCRITERIAID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="JoinRelCri_Expression_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>CRITERIAID</primary-key-column>
+            <primary-key-column>RELATIONALCRITERIAID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="JoinRelCri_Expression_FK1" reference-table-name="JoinRelCriteria">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>CRITERIAID</fk-local-column>
+                        <fk-reference-column>CRITERIAID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>RELATIONALCRITERIAID</fk-local-column>
+                        <fk-reference-column>RELATIONALCRITERIAID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="JoinRelCri_Expression_FK2" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="SortCol_Expression">
+        <columns>
+            <column name="QUERYID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="TABLEALIAS">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="SORTINDEX">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="EXPRESSION_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="SortCol_Expression_PK">
+            <primary-key-column>QUERYID</primary-key-column>
+            <primary-key-column>TABLEALIAS</primary-key-column>
+            <primary-key-column>SORTINDEX</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="SortCol_Expression_FK1" reference-table-name="SortColumn">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>QUERYID</fk-local-column>
+                        <fk-reference-column>QUERYID</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>TABLEALIAS</fk-local-column>
+                        <fk-reference-column>TABLEALIAS</fk-reference-column>
+                    </fk-column>
+                    <fk-column>
+                        <fk-local-column>SORTINDEX</fk-local-column>
+                        <fk-reference-column>SORTINDEX</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="SortCol_Expression_FK2" reference-table-name="Expression">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>EXPRESSION_ID</fk-local-column>
+                        <fk-reference-column>EXPRESSION_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <table name="ConfFile">
+        <columns>
+
+            <column name="FILEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>ConfFile_FILEID</generator-name>
+                </uniquevalue-generation>
+            </column>
+
+            <column name="URL">
+                <data-type>CHAR</data-type>
+                <max-size>300</max-size>
+                <nullable>false</nullable>
+            </column>
+
+            <column name="HANDLERCLASS">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+            </column>
+
+            <column name="POPULATORCLASS">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+            </column>
+        </columns>
+        <primary-key name="ConfFile_PK">
+            <primary-key-column>FILEID</primary-key-column>
+        </primary-key>
+    </table>
+
+    <table name="DataSource">
+        <columns>
+            <column name="DSID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>DataSource.DSID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="DSNAME">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ADAPTERCLASS">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="DESCRIPTION">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+            </column>
+            <column name="ISACTIVE">
+                <data-type>BOOLEAN</data-type>
+                <default-value>true</default-value>
+                <nullable>false</nullable>
+            </column>
+         </columns>
+        <primary-key name="DS_PK">
+            <primary-key-column>DSID</primary-key-column>
+        </primary-key>
+        <unique-keys>
+            <unique-key name="DataSource_UK1">
+                <unique-key-column>DSNAME</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="TableDSMap">
+        <columns>
+            <column name="TABLENAME">
+                <data-type>CHAR</data-type>
+                <max-size>50</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="DSNAME">
+                <data-type>CHAR</data-type>
+                <max-size>50</max-size>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="TDSMAP_PK">
+            <primary-key-column>TABLENAME</primary-key-column>
+            <primary-key-column>DSNAME</primary-key-column>
+        </primary-key>
+    </table>
+
+    <table name="AdventNetErrorCode" createtable="false">
+        <description>This table defines the AdventNet specific error codes</description>
+        <columns>
+            <column name="ERRORID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>AdventNetErrorCode.ERRORID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="ERRORCODE">
+                <data-type>INTEGER</data-type>
+                <max-size>10</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORSTRING">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORMESSAGE">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+        <primary-key name="AdventNetErrorCode_PK">
+            <primary-key-column>ERRORID</primary-key-column>
+        </primary-key>
+        <unique-keys>
+            <unique-key name="AdventNetErrorCode_UK1">
+                <unique-key-column>ERRORCODE</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="MySQLErrorCode" createtable="false">
+        <description>This table contains the MySQL DB specific errors and its equivalent AdventNet Error Code.</description>
+        <columns>
+            <column name="ERRORID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORCODE">
+                <data-type>INTEGER</data-type>
+                <max-size>10</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORMESSAGE">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+        <primary-key name="MySQLErrorCode_PK">
+            <primary-key-column>ERRORID</primary-key-column>
+            <primary-key-column>ERRORCODE</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="MySQLErrorCode_FK" reference-table-name="AdventNetErrorCode" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>ERRORID</fk-local-column>
+                        <fk-reference-column>ERRORID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="MySQLErrorCode_UK1">
+                <unique-key-column>ERRORCODE</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="OracleErrorCode" createtable="false">
+        <description>This table contains the Oracle DB specific errors and its equivalent AdventNet Error Code.</description>
+        <columns>
+            <column name="ERRORID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORCODE">
+                <data-type>INTEGER</data-type>
+                <max-size>10</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORMESSAGE">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+        <primary-key name="OracleErrorCode_PK">
+            <primary-key-column>ERRORID</primary-key-column>
+            <primary-key-column>ERRORCODE</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="OracleErrorCode_FK" reference-table-name="AdventNetErrorCode" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>ERRORID</fk-local-column>
+                        <fk-reference-column>ERRORID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="OracleErrorCode_UK1">
+                <unique-key-column>ERRORCODE</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="MsSQLErrorCode" createtable="false">
+        <description>This table contains the MsSQL DB specific errors and its equivalent AdventNet Error Code.</description>
+        <columns>
+            <column name="ERRORID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORCODE">
+                <data-type>INTEGER</data-type>
+                <max-size>10</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORMESSAGE">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+        <primary-key name="MsSQLErrorCode_PK">
+            <primary-key-column>ERRORID</primary-key-column>
+            <primary-key-column>ERRORCODE</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="MsSQLErrorCode_FK" reference-table-name="AdventNetErrorCode" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>ERRORID</fk-local-column>
+                        <fk-reference-column>ERRORID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="MsSQLErrorCode_UK1">
+                <unique-key-column>ERRORCODE</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+    <table name="PgSQLErrorCode" createtable="false">
+        <description>This table contains the PgSQL DB specific errors and its equivalent AdventNet Error Code.</description>
+        <columns>
+            <column name="ERRORID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORCODE">
+                <data-type>CHAR</data-type>
+                <max-size>10</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="ERRORMESSAGE">
+                <data-type>CHAR</data-type>
+                <max-size>250</max-size>
+            </column>
+        </columns>
+        <primary-key name="PgSQLErrorCode_PK">
+            <primary-key-column>ERRORID</primary-key-column>
+            <primary-key-column>ERRORCODE</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="PgSQLErrorCode_FK" reference-table-name="AdventNetErrorCode" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>ERRORID</fk-local-column>
+                        <fk-reference-column>ERRORID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="PgSQLErrorCode_UK1">
+                <unique-key-column>ERRORCODE</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+	<table name="Module">
+		<columns>
+			<column name="MODULE_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>Module.MODULE_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="MODULEORDER">
+				<data-type>INTEGER</data-type>
+				<max-size>5</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="MODULENAME">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VERSION_NO">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+			</column>
+			<column name="ISPOPULATED">
+				<data-type>BOOLEAN</data-type>
+			</column>
+		</columns>
+		<primary-key name="Module_PK">
+			<primary-key-column>MODULE_ID</primary-key-column>
+		</primary-key>
+		<unique-keys>
+			<unique-key name="Module_UK0">
+				<unique-key-column>MODULENAME</unique-key-column>
+			</unique-key>
+			<unique-key name="Module_UK1">
+				<unique-key-column>MODULEORDER</unique-key-column>
+			</unique-key>
+		</unique-keys>
+	</table>
+
+	<table name="Bean">
+		<columns>
+			<column name="BEAN_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>Bean.BEAN_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="MODULE_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="BEAN_NAME">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="CLASSNAME">
+				<data-type>CHAR</data-type>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="TRANSACTION_TYPE">
+				<data-type>INTEGER</data-type>
+				<max-size>4</max-size>
+				<!--Allowed values
+					REQUIRES = 1;
+				    REQUIRESNEW = 2;
+					SUPPORTS = 3;
+					NOSUPPORT = 4;
+				-->
+				<default-value>1</default-value>
+				<nullable>false</nullable>
+			</column>
+
+		</columns>
+		<primary-key name="Bean_PK">
+			<primary-key-column>BEAN_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="Bean_FK" reference-table-name="Module" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>MODULE_ID</fk-local-column>
+						<fk-reference-column>MODULE_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+		<unique-keys>
+			<unique-key name="Bean_UK0">
+				<unique-key-column>BEAN_NAME</unique-key-column>
+			</unique-key>
+		</unique-keys>
+    </table>
+
+	<table name="Service">
+		<columns>
+			<column name="SERVICE_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>Service.SERVICE_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="ORDER_ID">
+				<data-type>INTEGER</data-type>
+				<max-size>5</max-size>
+			</column>
+			<column name="MODULE_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SERVICE_NAME">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="CLASSNAME">
+				<data-type>CHAR</data-type>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="Service_PK">
+			<primary-key-column>SERVICE_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="Service_FK" reference-table-name="Module" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>MODULE_ID</fk-local-column>
+						<fk-reference-column>MODULE_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+		<unique-keys>
+			<unique-key name="Service_UK0">
+				<unique-key-column>SERVICE_NAME</unique-key-column>
+			</unique-key>
+		</unique-keys>
+    </table>
+
+	<table name="BeanInterceptor">
+		<columns>
+			<column name="BEAN_INCP_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>BeanInterceptor.BEAN__INCP_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="ORDER_NO">
+				<data-type>INTEGER</data-type>
+				<max-size>5</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="BEAN_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="INCP_NAME">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+			</column>
+			<column name="CLASSNAME">
+				<data-type>CHAR</data-type>
+				<max-size>250</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="BeanInterceptor_PK">
+			<primary-key-column>BEAN_INCP_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="BeanInterceptor_FK" reference-table-name="Bean" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>BEAN_ID</fk-local-column>
+						<fk-reference-column>BEAN_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="BeanInterceptor_UK">
+                <unique-key-column>ORDER_NO</unique-key-column>
+                <unique-key-column>BEAN_ID</unique-key-column>
+            </unique-key>
+        </unique-keys>
+	</table>
+
+	<table name="ModuleContext">
+		<columns>
+			<column name="MODULE_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+			</column>
+			<column name="CONTEXT">
+				<data-type>CHAR</data-type>
+				<max-size>50</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ModuleContext_PK">
+			<primary-key-column>MODULE_ID</primary-key-column>
+			<primary-key-column>CONTEXT</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name ="ModuleContext_FK1" reference-table-name="Module" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>MODULE_ID</fk-local-column>
+						<fk-reference-column>MODULE_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+		<unique-keys>
+			<unique-key name="ModuleContext_UK0">
+				<unique-key-column>CONTEXT</unique-key-column>
+			</unique-key>
+		</unique-keys>
+	</table>
+
+    <!-- table to hold uvh value assigned to pattern specified in populator file -->
+    <table name="UVHValues">
+        <description>This table contains the UVH values generated for the patterns specified in Do2Xml populator file.</description>
+        <columns>
+            <column name="UVHID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>UVHValues.UVHID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="FILEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="PATTERN">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="GENVALUES">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+	    	<column name="TABLE_NAME">
+                <data-type>CHAR</data-type>
+                 <max-size>100</max-size>
+                <nullable>true</nullable>
+            </column>
+            <column name="COLUMN_NAME">
+                <data-type>CHAR</data-type>
+                <max-size>150</max-size>
+                <nullable>true</nullable>
+            </column>	
+        </columns>
+        <primary-key name="UVHValues_PK">
+            <primary-key-column>UVHID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="UVHValues_FK" reference-table-name="ConfFile" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>FILEID</fk-local-column>
+                        <fk-reference-column>FILEID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <!-- Removed this FK since for SAS
+            <foreign-key name="UVHValues_FK2" reference-table-name="TableDetails">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>TABLE_ID</fk-local-column>
+                        <fk-reference-column>TABLE_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            -->
+        </foreign-keys>
+        <unique-keys>
+            <unique-key name="UVHValues_UK1">
+                <unique-key-column>FILEID</unique-key-column>
+                <unique-key-column>PATTERN</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="ConfFileToModule">
+        <description>This table contains the mapping of FILEID to MODULENAME</description>
+        <columns>
+            <column name="FILEID">
+                <data-type>BIGINT</data-type>
+            </column>
+            <column name="MODULE_ID">
+                <data-type>BIGINT</data-type>
+            </column>
+        </columns>
+        <primary-key name="ConfFileToModule_PK">
+            <primary-key-column>FILEID</primary-key-column>
+        </primary-key>
+        <foreign-keys>
+            <foreign-key name="ConfFileToModule_FK1" reference-table-name="ConfFile" isbidirectional="true">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>FILEID</fk-local-column>
+                        <fk-reference-column>FILEID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+            <foreign-key name="ConfFileToModule_FK2" reference-table-name="Module" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>MODULE_ID</fk-local-column>
+                        <fk-reference-column>MODULE_ID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+
+    <!--table name="ConfFileToAppln">
+        <description>This table contains the mapping of FILEID to MODULENAME</description>
+        <columns>
+
+            <column name="FILEID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+
+            <column name="APPLICATIONNAME">
+                <data-type>CHAR</data-type>
+                <max-size>50</max-size>
+                <nullable>false</nullable>
+            </column>
+
+        </columns>
+        <primary-key name="ConfFileToAppln_PK">
+            <primary-key-column>FILEID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+
+            <foreign-key name="ConfFileToAppln_FK1" reference-table-name="ConfFile" isbidirectional="true">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>FILEID</fk-local-column>
+                        <fk-reference-column>FILEID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+
+			<foreign-key name="ConfFileToAppln_FK2" reference-table-name="Application" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>APPLICATIONNAME</fk-local-column>
+						<fk-reference-column>APPLICATIONNAME</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+
+		</foreign-keys>
+	</table-->
+
+	<table name="BeanProperties">
+		<columns>
+			<column name="BEANPROP_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>BeanProperties.BEANPROP_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+
+			<column name="BEAN_ID">
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="PROPERTY">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="BeanProperties_PK">
+			<primary-key-column>BEANPROP_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="BeanProperties_FK" reference-table-name="Bean" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>BEAN_ID</fk-local-column>
+						<fk-reference-column>BEAN_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+		<table name="ServiceProperties">
+		<columns>
+			<column name="SERVICEPROP_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>ServiceProperties.SERVICEPROP_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+
+			<column name="SERVICE_ID">
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="PROPERTY">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ServiceProperties_PK">
+			<primary-key-column>SERVICEPROP_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="ServiceProperties_FK" reference-table-name="Service" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>SERVICE_ID</fk-local-column>
+						<fk-reference-column>SERVICE_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+	
+	<table name="BeanInterceptorProperties">
+		<columns>
+			<column name="BEAN_INCP_PROP_ID">
+				<data-type>BIGINT</data-type>
+				<max-size>19</max-size>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>BeanInterceptorProperties.BEAN_INCP_PROP_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+
+			<column name="BEAN_INCP_ID">
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="PROPERTY">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="BeanInterceptorProperties_PK">
+			<primary-key-column>BEAN_INCP_PROP_ID</primary-key-column>
+		</primary-key>
+		<foreign-keys>
+			<foreign-key name="BeanInterceptorProperties_FK" reference-table-name="BeanInterceptor" isbidirectional="false">
+				<fk-columns>
+					<fk-column>
+						<fk-local-column>BEAN_INCP_ID</fk-local-column>
+						<fk-reference-column>BEAN_INCP_ID</fk-reference-column>
+					</fk-column>
+				</fk-columns>
+				<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+			</foreign-key>
+		</foreign-keys>
+	</table>
+
+	<table name="ServerStatus">
+        <columns>
+            <column name="SERVERID">
+                <data-type>BIGINT</data-type>
+                <uniquevalue-generation>
+                    <generator-name>ServerStatus.SERVERID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="SERVERNAME">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="STATUS">
+                <data-type>INTEGER</data-type>
+            </column>
+        </columns>
+        <primary-key name="ServerStatus_PK">
+            <primary-key-column>SERVERID</primary-key-column>
+        </primary-key>
+        <unique-keys>
+            <unique-key name="ServerStatus_UK1">
+                <unique-key-column>SERVERNAME</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="DBAdapter">
+        <columns>
+            <column name="DSID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+           <column name="SQLGENERATOR">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="DRIVERNAME">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="URL">
+                <data-type>CHAR</data-type>
+                <max-size>200</max-size>
+                <nullable>false</nullable>
+            </column>
+            <column name="USERNAME">
+                <data-type>CHAR</data-type>
+                <max-size>30</max-size>
+            </column>
+            <column name="PASSWORD">
+                <data-type>CHAR</data-type>
+                <max-size>30</max-size>
+            </column>
+            <column name="TRANSACTION_LEVEL">
+                <data-type>CHAR</data-type>
+                <max-size>50</max-size>
+                <default-value>TRANSACTION_READ_COMMITTED</default-value>
+                <nullable>false</nullable>
+            </column>
+            <column name="MIN_CONN_COUNT">
+                <data-type>INTEGER</data-type>
+                <default-value>1</default-value>
+                <nullable>false</nullable>
+            </column>
+            <column name="MAX_CONN_COUNT">
+                <data-type>INTEGER</data-type>
+                <default-value>5</default-value>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="DBAdapter_PK">
+            <primary-key-column>DSID</primary-key-column>
+        </primary-key>
+
+        <foreign-keys>
+            <foreign-key name="DBAdapter_FK1" reference-table-name="DataSource" isbidirectional="false">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>DSID</fk-local-column>
+                        <fk-reference-column>DSID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+            </foreign-key>
+        </foreign-keys>
+    </table>
+    
+	<!-- Externalize Select SQL start -->
+	<table name="SelectSQLString">
+        <columns>
+            <column name="QUERY_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                    <generator-name>SelectSQLString.QUERYID</generator-name>
+                </uniquevalue-generation>
+            </column>
+			<column name="QUERY_KEY">
+				<description>The Key with which queries will be accessed in code</description>
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="SELECT_SQL">
+				<description>The SQL String</description>
+				<data-type>CHAR</data-type>
+				<max-size>4000</max-size>
+				<nullable>false</nullable>
+			</column>
+        </columns>
+
+        <primary-key name="SelectSQLString_PK">
+            <primary-key-column>QUERY_ID</primary-key-column>
+        </primary-key>
+		<unique-keys>
+            <unique-key name="SelectSQLString_UK0">
+                <unique-key-column>QUERY_KEY</unique-key-column>
+			</unique-key>
+		</unique-keys>
+    </table>
+
+	<table name="SystemTemplateHandler">
+		<columns>
+			<column name="HANDLER_ID">
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+				<uniquevalue-generation>
+					<generator-name>SystemTemplateHandler.HANDLER_ID</generator-name>
+				</uniquevalue-generation>
+			</column>
+			<column name="HANDLER_NAME">
+				<description>The template name to be used in SQL query to denote this handler</description>
+				<data-type>CHAR</data-type>
+				<max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="CLASS_NAME">
+				<data-type>CHAR</data-type>
+				<max-size>250</max-size>
+				<default-value>NULL</default-value>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="SystemTemplateHandler_PK">
+			<primary-key-column>HANDLER_ID</primary-key-column>
+		</primary-key>
+		<unique-keys>
+            <unique-key name="SystemTemplateHandler_UK0">
+                <unique-key-column>HANDLER_NAME</unique-key-column>
+			</unique-key>
+		</unique-keys>
+    </table>
+    <!-- Externalize Select SQL ends -->
+    <table name="ServerDetails"> 
+        <columns>
+            <column name="SERVERID">
+                <data-type>BIGINT</data-type>
+                <uniquevalue-generation>
+                    <generator-name>ServerDetails.SERVERID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="POOLNAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="SERVERNAME">
+                <data-type>CHAR</data-type>
+                <nullable>false</nullable>
+            </column>
+            <column name="WEIGHT">
+                <data-type>INTEGER</data-type>
+                <default-value>1</default-value>
+                <nullable>false</nullable>
+            </column>
+            <column name="SERVERORDER">
+                <data-type>INTEGER</data-type>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+
+        <primary-key name="ServerDetails_PK">
+            <primary-key-column>SERVERID</primary-key-column>
+        </primary-key>
+        <unique-keys>
+            <unique-key name="ServerDetails_PK_UK0">
+                <unique-key-column>SERVERNAME</unique-key-column>
+            </unique-key>
+        </unique-keys>
+    </table>
+
+    <table name="ArchivePolicy">
+        <columns>
+            <column name="ARCHIVE_POLICY_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+		<uniquevalue-generation>
+                        <generator-name>ArchivePolicy.ARCHIVE_POLICY_ID</generator-name>
+                </uniquevalue-generation>
+            </column>
+	    <column name="ARCHIVE_POLICY_NAME">
+                <data-type>CHAR</data-type>
+		<max-size>255</max-size>
+                <nullable>false</nullable>
+            </column>
+	    <column name="TABLENAME">
+                <data-type>CHAR</data-type>
+		<max-size>255</max-size>
+                <nullable>false</nullable>
+            </column>
+	    <column name="CRITERIA_STRING">
+                <data-type>CHAR</data-type>
+		<max-size>1000</max-size>
+                <nullable>true</nullable>
+            </column>
+	    <column name="THRESHOLD">
+                <data-type>BIGINT</data-type>
+                <nullable>true</nullable>
+            </column>
+            <column name="MODE">
+                <data-type>CHAR</data-type>
+                <default-value>PULL</default-value>
+                <nullable>false</nullable>
+		<allowed-values>
+			<value>PULL</value>
+			<value>PUSH</value>
+		</allowed-values>
+            </column>
+            <column name="DATASOURCE_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>true</nullable>
+            </column>
+        </columns>
+        <primary-key name="ArchivePolicy_PK">
+            <primary-key-column>ARCHIVE_POLICY_ID</primary-key-column>
+        </primary-key>
+	<foreign-keys>
+            <foreign-key name="ArchiveDS_FK" reference-table-name="DataSource">
+                <fk-columns>
+                    <fk-column>
+                        <fk-local-column>DATASOURCE_ID</fk-local-column>
+                        <fk-reference-column>DSID</fk-reference-column>
+                    </fk-column>
+                </fk-columns>
+                <fk-constraints>ON-DELETE-RESTRICT</fk-constraints>
+            </foreign-key>
+
+        </foreign-keys>
+    </table>
+
+   <table name="ArchiveTableDetails">
+        <columns>
+            <column name="ARCHIVE_TABLE_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+		<uniquevalue-generation>
+                     <generator-name>ArchiveTableDetails.ARCHIVE_TABLE_ID</generator-name>
+                </uniquevalue-generation>
+            </column>
+	    <column name="ARCHIVE_POLICY_ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+            </column>
+	    <column name="ACTUAL_TABLENAME">
+                <data-type>CHAR</data-type>
+		<max-size>255</max-size>
+                <nullable>false</nullable>
+            </column>
+	    <column name="ARCHIVED_TABLENAME">
+                <data-type>CHAR</data-type>
+		<max-size>255</max-size>
+                <nullable>false</nullable>
+            </column>
+   	    <column name="ARCHIVED_DATE">
+                <data-type>DATETIME</data-type>
+                <nullable>false</nullable>
+            </column>
+	    <column name="DESCRIPTION">
+		<data-type>CHAR</data-type>
+		<max-size>1000</max-size>
+	    </column>
+        </columns>
+        <primary-key name="ArchiveTableDetails_PK">
+            <primary-key-column>ARCHIVE_TABLE_ID</primary-key-column>
+        </primary-key>
+	<foreign-keys>
+		<foreign-key name="ArchiveTableDetails_FK1" reference-table-name="ArchivePolicy">
+		        <fk-columns>
+		            <fk-column>
+		                <fk-local-column>ARCHIVE_POLICY_ID</fk-local-column>
+		                <fk-reference-column>ARCHIVE_POLICY_ID</fk-reference-column>
+		            </fk-column>
+		        </fk-columns>
+		        <fk-constraints>ON-DELETE-RESTRICT</fk-constraints>
+		</foreign-key>
+	</foreign-keys>
+	<unique-keys>
+		<unique-key name="ArchiveTableDetails_UK1">
+			<unique-key-column>ARCHIVED_TABLENAME</unique-key-column>
+		</unique-key>
+	</unique-keys>
+    </table>
+
+        <table name="ArchiveStatus">
+                <description>Archive process status</description>
+                <!--datastores>CASSANDRA,RDBMS</datastores-->
+                <columns>
+                        <column name="DB_ID">
+                                <data-type>BIGINT</data-type>
+                                <nullable>false</nullable>
+                                <uniquevalue-generation>
+                                        <generator-name>ArchiveStatus.DB_ID</generator-name>
+                                </uniquevalue-generation>
+                        </column>
+                        <column name="IS_ARCHIVAL_RUNNING">
+                                <data-type>BOOLEAN</data-type>
+				<default-value>false</default-value>
+                                <nullable>false</nullable>
+                        </column>
+                </columns>
+                <primary-key name="ArchiveStatus_PK">
+                        <primary-key-column>DB_ID</primary-key-column>
+                </primary-key>
+        </table>
+    
+        
+    <table name="BackupDetails">
+	    <columns>
+	    	<column name="BACKUP_ID">
+	    		<data-type>BIGINT</data-type>
+	    			<nullable>false</nullable>
+	    			<uniquevalue-generation>
+	    				<generator-name>BackupDetails.BACKUP_ID</generator-name>
+	    			</uniquevalue-generation>
+	    	</column>
+	    	<column name="BACKUP_TYPE">
+	    		<data-type>INTEGER</data-type>
+	    		<default-value>2</default-value>
+    			<nullable>false</nullable>
+	    	</column>
+	    	<column name="BACKUP_STARTTIME">
+	    		<data-type>BIGINT</data-type>
+	    		<default-value>-1</default-value>
+    			<nullable>false</nullable>
+	    	</column>
+	    	<column name="BACKUP_ENDTIME">
+	    		<data-type>BIGINT</data-type>
+	    		<default-value>-1</default-value>
+    			<nullable>false</nullable>
+	    	</column>
+	    	<column name="BACKUP_STATUS">
+	    		<data-type>INTEGER</data-type>
+	    		<default-value>1</default-value>
+    			<nullable>false</nullable>
+	    	</column>
+	    	<column name="BACKUP_ZIPNAME">
+	    		<data-type>CHAR</data-type>
+	    		<max-size>255</max-size>
+	    	</column>
+	    	<column name="BACKUP_ZIP_CLEANED">
+	    		<data-type>BOOLEAN</data-type>
+	    		<default-value>false</default-value>
+	    		<nullable>false</nullable>
+	    	</column>
+	    	<column name="LAST_DATAFILE_NAME">
+	    		<data-type>CHAR</data-type>
+	    		<max-size>255</max-size>
+	    	</column>
+	    	<column name="LAST_DATAFILE_MODIFIEDTIME">
+	    		<data-type>BIGINT</data-type>
+	    		<default-value>-1</default-value>
+    			<nullable>false</nullable>
+	    	</column>
+	    	<column name="DATAFILE_COUNT">
+	    		<data-type>INTEGER</data-type>
+	    	</column>
+            <column name="FIRST_BACKUP_AFTER_PPM">
+                <data-type>BOOLEAN</data-type>
+                <default-value>false</default-value>
+				<nullable>false</nullable>
+            </column>
+			<column name="DATABASE_SIZE">
+				<data-type>BIGINT</data-type>
+				<default-value>-1</default-value>
+				<nullable>false</nullable>
+			</column>
+			<column name="BACKUP_ZIPSIZE">
+				<data-type>BIGINT</data-type>
+				<default-value>-1</default-value>
+				<nullable>false</nullable>
+			</column>
+	    </columns>
+		<primary-key name="BackupDetails_PK">
+			<primary-key-column>BACKUP_ID</primary-key-column>
+		</primary-key>
+    </table>
+    <table name="ModuleStartStopProcessor" createtable="false">
+	<columns>
+		<column name="PROCESSOR_NAME">
+			<data-type>CHAR</data-type>
+			<max-size>250</max-size>
+			<nullable>false</nullable>
+		</column>
+		<column name="CLASSNAME">
+			<data-type>CHAR</data-type>
+			<max-size>250</max-size>
+			<nullable>false</nullable>
+		</column>
+	</columns>
+	<primary-key name="ModuleStartStopProcessor_PK">
+		<primary-key-column>PROCESSOR_NAME</primary-key-column>
+	</primary-key>
+    </table>    
+   <table name="FOSNodeDetails">
+		<description></description>
+		<columns>
+			<column name="IP">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+			</column>
+			 <column name="COUNTER">
+				<description></description>
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="STATUS">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="LASTSERVINGTIME">
+				<description> Time when last 'Serving' status update has been done </description>
+				<data-type>DATETIME</data-type>
+				<nullable>true</nullable>
+			</column>
+			<column name="REPLICATION_STATE">
+				<description>status 'progress' indicates slave is in process of replication,'ready' means completed </description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+			</column>
+			<column name="BUILD_NUMBER">
+				<description> Indicates the build number of the product. Value obtained from version handler</description>
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+			<!-- Column added from MICKEYLITE_4270 -->
+			<column name="UNIQUE_ID">
+				<description> A token used for authenticated communication between servers</description>
+				<data-type>SCHAR</data-type>
+			</column>
+		</columns>
+		<primary-key name="FOSNODEDETAILS_PK">
+			<primary-key-column>IP</primary-key-column>
+		</primary-key>
+	</table>
+	
+		<!-- Table added from MICKEYLITE_4270 -->
+	<table name="HAProperties">
+		<description>Table to store configurations that needs to be updated in secondary server</description>
+		<columns>
+			<column name="ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+				<uniquevalue-generation>
+                     <generator-name>HAPROPERTIES.ID</generator-name>
+                </uniquevalue-generation>
+            </column>
+			<column name="IP">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="KEY">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="VALUE">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="HAPROPERTIES_PK">
+			<primary-key-column>ID</primary-key-column>
+		</primary-key>
+	</table>
+	
+	<!-- Table added from MICKEYLITE_4270 -->
+	<table name="DB_HA_HealthCheck" createtable="false">
+        <description>Table to be created after take over to check the database health</description>
+        <columns>
+            <column name="ID">
+                <data-type>BIGINT</data-type>
+                <nullable>false</nullable>
+                <uniquevalue-generation>
+                     <generator-name>DB_HA_HealthCheck.ID</generator-name>
+                </uniquevalue-generation>
+            </column>
+            <column name="DATA">
+                <description></description>
+                <data-type>CHAR</data-type>
+                <max-size>255</max-size>
+                <nullable>false</nullable>
+            </column>
+        </columns>
+        <primary-key name="DB_HA_HealthCheck_PK">
+            <primary-key-column>ID</primary-key-column>
+        </primary-key>
+    </table>
+    
+	<!-- Table to store RO server vs secret information -->
+	<table name="ROInfo">
+		<description></description>
+		<columns>
+			<column name="ID">
+    		<data-type>BIGINT</data-type>
+    			<nullable>false</nullable>
+    			<uniquevalue-generation>
+    				<generator-name>ROINFO.ID</generator-name>
+    			</uniquevalue-generation>
+	    	</column>
+			<column name="SERVER">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+			 <column name="SECRET">
+				<description></description>
+				<data-type>SCHAR</data-type>
+				<max-size>-1</max-size>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ROInfo_PK">
+			<primary-key-column>ID</primary-key-column>
+		</primary-key>
+		<unique-keys>
+            <unique-key name="ROInfo_UK0">
+                <unique-key-column>SERVER</unique-key-column>
+            </unique-key>
+        </unique-keys>
+	</table>
+	
+	<!-- A table to store template values vs data information obtained from RO servers -->
+	<table name="ROTemplateVsData">
+		<description></description>
+		<columns>
+			<column name="ID">
+    		<data-type>BIGINT</data-type>
+    			<nullable>false</nullable>
+    			<uniquevalue-generation>
+    				<generator-name>PatternData.ID</generator-name>
+    			</uniquevalue-generation>
+	    	</column>
+			<column name="TEMPLATE">
+				<description></description>
+				<data-type>CHAR</data-type>
+				<max-size>255</max-size>
+				<nullable>false</nullable>
+			</column>
+			 <column name="GENVALUE">
+				<description></description>
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="ROTemplateVsData_PK">
+			<primary-key-column>ID</primary-key-column>
+		</primary-key>
+	</table>
+	
+</data-dictionary>
+

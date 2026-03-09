@@ -1,0 +1,861 @@
+<?xml version="1.0"?>
+<!DOCTYPE data-dictionary SYSTEM "data-dictionary.dtd">
+<!-- $Id$ -->
+<data-dictionary name="MetaPersistence">
+
+<table name="SeqGenState">
+		<columns>
+			<column name="SEQNAME">
+                <data-type>CHAR</data-type>
+                <max-size>100</max-size>
+				<nullable>false</nullable>
+			</column>
+			<column name="CURRENTBATCHEND">
+				<data-type>BIGINT</data-type>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="SeqGenState_PK">
+			<primary-key-column>SEQNAME</primary-key-column>
+		</primary-key>
+	</table>
+
+<!-- start Schema Browser  -->
+
+<table name="SB_Applications" system="true">
+<columns>
+	<column name="APPL_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+			<uniquevalue-generation>
+				<generator-name>Applications.APPL_ID</generator-name>
+			</uniquevalue-generation>
+	</column>
+	<column name="APPL_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>200</max-size>
+		<nullable>false</nullable>
+	</column>
+	<column name="APPL_DESC">
+		<data-type>CHAR</data-type>
+		<max-size>1000</max-size>
+		<nullable>true</nullable>
+	</column>
+	<column name="TEMPLATE_META_HANDLER">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+	</column>
+	<column name="DC_TYPE">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+	</column>
+</columns>
+<primary-key name="SB_Applications_PK">
+	<primary-key-column>APPL_ID</primary-key-column>
+</primary-key>
+<unique-keys>
+    <unique-key name="SB_Applications_UK0">
+        <unique-key-column>APPL_NAME</unique-key-column>
+    </unique-key>
+</unique-keys>
+</table>
+
+
+<table name="TableDetails" system="true">
+<columns>
+	<column name="TABLE_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+			<uniquevalue-generation>
+				<generator-name>TableDetails.TABLE_ID</generator-name>
+			</uniquevalue-generation>
+	</column>
+	
+	<column name="APPL_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable> 
+	</column>
+	
+
+	<column name="TABLE_NAME">
+		<data-type>CHAR</data-type>
+		<!--max-size>40</max-size-->
+        <max-size>60</max-size>
+		<nullable>false</nullable>
+	</column>
+	
+	<!--column name="OWNER_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>20</max-size>
+		<nullable>false</nullable>
+	</column-->
+
+	<column name="TABLE_DESC">
+		<data-type>CHAR</data-type>
+		<max-size>1000</max-size>
+		<nullable>true</nullable>
+	</column>
+
+	<column name="DISPLAY_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>255</max-size>
+		<nullable>true</nullable>
+    </column>
+
+    <column name="SYSTEM">
+        <data-type>BOOLEAN</data-type>
+        <default-value>false</default-value>
+        <nullable>false</nullable>
+    </column>
+
+    <column name="TABLE_ORDER">
+        <data-type>BIGINT</data-type>
+    </column>
+
+    <column name="CREATETABLE">
+        <data-type>BOOLEAN</data-type>
+        <default-value>true</default-value>
+        <nullable>false</nullable>
+    </column>
+    
+    <column name="ISTEMPLATE">
+        <data-type>BOOLEAN</data-type>
+        <default-value>false</default-value>
+        <nullable>false</nullable>
+    </column>
+    <column name="DC_TYPE">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+	</column>
+	<column name="DIRTYWRITECHECKCOLS">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+	</column>
+	<column name="TIP">
+		<description>TIP - Template Instance Pattern</description>
+		<data-type>CHAR</data-type>
+		<max-size>80</max-size>
+		<nullable>true</nullable>
+	</column>
+	
+</columns>
+
+<primary-key name="TableDetails_PK">
+	<primary-key-column>TABLE_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="Appl_id" reference-table-name="SB_Applications" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>APPL_ID</fk-local-column>
+				<fk-reference-column>APPL_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys> 
+
+<unique-keys>
+    <unique-key name="TableDetails_UK0">
+        <unique-key-column>TABLE_NAME</unique-key-column>
+    </unique-key>
+</unique-keys>
+
+<indexes>
+        <index name="TableDetails_IDX1">
+                <index-column>TABLE_ORDER</index-column>
+        </index>
+</indexes>
+
+</table>
+
+<table name="ColumnDetails" system="true">
+<columns>
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+			<uniquevalue-generation>
+				<generator-name>ColumnDetails.COLUMN_ID</generator-name>
+			</uniquevalue-generation>
+	</column>
+
+	<column name="TABLE_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable> 
+	</column>
+
+	<column name="COLUMN_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>60</max-size>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="DATA_TYPE">
+		<data-type>CHAR</data-type>
+		<max-size>50</max-size>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="ISNULLABLE">
+		<data-type>BOOLEAN</data-type>
+                <default-value>false</default-value>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="GENERATOR_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+    </column>
+    
+    <column name="NAME_COLUMN">
+        <data-type>CHAR</data-type>
+        <max-size>150</max-size>
+    </column>
+
+	<column name="COLUMN_DESC">
+		<data-type>CHAR</data-type>
+		<max-size>1000</max-size>
+		<nullable>true</nullable>
+	</column>
+
+	<column name="DEFAULT_VALUE">
+		<data-type>CHAR</data-type>
+		<max-size>255</max-size>
+		<nullable>true</nullable>
+	</column>
+
+	<column name="MAX_SIZE">
+		<data-type>INTEGER</data-type>
+		<nullable>true</nullable>
+	</column>
+
+
+	<column name="DISPLAY_NAME">
+		<data-type>CHAR</data-type>
+		<max-size>255</max-size>
+                <nullable>true</nullable>
+	</column>
+
+	<column name="SQL_TYPE">
+		<data-type>INTEGER</data-type>
+		<nullable>true</nullable>
+	</column>
+        
+	 <column name="IS_INSTANCESPECIFIC_SEQGEN">
+		<data-type>BOOLEAN</data-type>
+        <default-value>false</default-value>
+       	<nullable>false</nullable>
+	</column>
+	<column name="IS_DYNAMIC">
+		<data-type>BOOLEAN</data-type>
+        <default-value>false</default-value>
+       	<nullable>false</nullable>
+	</column>
+	<column name="PHYSICAL_COLUMN">
+		<data-type>CHAR</data-type>
+        <max-size>150</max-size>
+		<nullable>true</nullable>
+	</column>
+</columns>
+
+<primary-key name="ColumnDetails_PK">
+	<primary-key-column>COLUMN_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="ColumnDetails_FK1" reference-table-name="TableDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>TABLE_ID</fk-local-column>
+				<fk-reference-column>TABLE_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys> 
+
+<unique-keys>
+    <unique-key name="ColumnDetails_UK0">
+        <unique-key-column>GENERATOR_NAME</unique-key-column>
+    </unique-key>
+</unique-keys>
+
+</table>
+
+<table name="RangeValues" system="true">
+<description>Removed Range from PK</description>
+<columns>
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+	<column name="RANGE_FROM">
+		<data-type>CHAR</data-type>
+	</column>
+
+	<column name="RANGE_TO">
+		<data-type>CHAR</data-type>
+	</column> 
+
+
+</columns>
+
+<primary-key name="RangeValues_PK">
+	<primary-key-column>COLUMN_ID</primary-key-column>
+	<!--primary-key-column>RANGE_FROM</primary-key-column-->
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="RangeValues_FK1" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys> 
+</table>
+
+
+
+
+
+<table name="AllowedValues" system="true">
+
+<columns>
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+	<column name="VALUE">
+		<data-type>CHAR</data-type>
+		<max-size>180</max-size>
+		<nullable>false</nullable>
+	</column>
+
+</columns>
+
+<primary-key name="AllowedValues_PK">
+	<primary-key-column>COLUMN_ID</primary-key-column>
+	<primary-key-column>VALUE</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="AllowedValues_FK1" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys> 
+
+</table>
+
+<table name="AllowedPattern" system="true">
+
+<columns>
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+	<column name="PATTERN">
+		<data-type>CHAR</data-type>
+		<max-size>-1</max-size>
+		<nullable>false</nullable>
+	</column>
+
+</columns>
+
+<primary-key name="AllowedPattern_PK">
+	<primary-key-column>COLUMN_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="AllowedPattern_FK1" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys> 
+
+</table>
+
+<table name="ConstraintDefinition" system="true">
+<description>Added surrogate key constraint_ID as PK and removed CONSTRAINT_TYPE.</description>
+<columns>
+
+
+	<column name="CONSTRAINT_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+		<uniquevalue-generation>
+		<generator-name>ConstraintDefinition.CONSTRAINT_ID</generator-name>
+		</uniquevalue-generation>
+	</column>
+
+
+	<column name="CONSTRAINT_NAME">
+		<data-type>CHAR</data-type>
+        <max-size>100</max-size>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="TABLE_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable> 
+	</column>
+        <column name="ACTUAL_CONSTRAINT_NAME">
+            <data-type>CHAR</data-type>
+            <max-size>100</max-size>
+        </column>
+
+</columns>
+<primary-key name="ConstraintDefinition_PK">
+<primary-key-column>CONSTRAINT_ID</primary-key-column>
+</primary-key>
+
+
+<foreign-keys>
+	<foreign-key name="ConstraintDefinition_FK1" reference-table-name="TableDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>TABLE_ID</fk-local-column>
+				<fk-reference-column>TABLE_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+</foreign-keys>
+
+<unique-keys>
+    <unique-key name="ConstraintDefinition_UK0">
+        <unique-key-column>CONSTRAINT_NAME</unique-key-column>
+    </unique-key>
+</unique-keys>
+
+</table>
+
+
+<table name="UniqueKeyDefinition" system="true">
+
+<columns>
+	<column name="UNIQUE_CONS_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+	
+	<column name="POSITION">
+        <description>Denotes the position of the column in unique key. Value starts from 1.</description>
+		<data-type>INTEGER</data-type>
+		<nullable>false</nullable>
+	</column>
+</columns>
+
+<primary-key name="UniqueKeyDefinition_PK">
+	<primary-key-column>UNIQUE_CONS_ID</primary-key-column>
+	<primary-key-column>COLUMN_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="UniqueKeyDefinition_FK1" reference-table-name="ConstraintDefinition" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>UNIQUE_CONS_ID</fk-local-column>
+				<fk-reference-column>CONSTRAINT_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="UniqueKeyDefinition_FK2" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+</foreign-keys> 
+</table>
+
+
+
+
+<table name="PKDefinition" system="true">
+<columns>
+
+	<column name="PK_COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+	<column name="PK_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+
+    <column name="POSITION">
+        <description>Denotes the position of the column in primary key. Value starts from 1.</description>
+		<data-type>INTEGER</data-type>
+		<nullable>false</nullable>
+	</column>
+
+</columns>
+
+<primary-key name="PKDefinition_PK1">
+	<primary-key-column>PK_COLUMN_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="PKDefinition_FK1" reference-table-name="ConstraintDefinition" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>PK_ID</fk-local-column>
+				<fk-reference-column>CONSTRAINT_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="PKDefinition_FK2" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>PK_COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+</foreign-keys> 
+
+</table>
+
+<table name="FKDefinition" system="true">
+<columns>
+
+
+	<column name="FK_CONSTRAINT_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="FK_REF_TABLE_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+
+
+	<column name="FK_CONSTRAINT">
+		<data-type>CHAR</data-type>
+		<max-size>25</max-size>
+                <default-value>ON-DELETE-RESTRICT</default-value>
+		<nullable>false</nullable>
+		<allowed-values>
+			<value>ON-DELETE-CASCADE</value>
+			<value>ON-DELETE-SET-DEFAULT</value>
+			<value>ON-DELETE-SET-NULL</value>
+			<value>ON-DELETE-RESTRICT</value>
+		</allowed-values>
+	</column>
+
+	<column name="IS_BIDIRECTIONAL">
+		<data-type>BOOLEAN</data-type>
+		<default-value>false</default-value>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="FK_DESC">
+		<data-type>CHAR</data-type>
+		<max-size>250</max-size>
+		<nullable>true</nullable>
+	</column>
+
+
+</columns>
+
+<primary-key name="FKDefinition_PK1">
+	<primary-key-column>FK_CONSTRAINT_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="FKDefinition_FK1" reference-table-name="ConstraintDefinition" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>FK_CONSTRAINT_ID</fk-local-column>
+				<fk-reference-column>CONSTRAINT_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="FKDefinition_FK2" reference-table-name="TableDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>FK_REF_TABLE_ID</fk-local-column>
+				<fk-reference-column>TABLE_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+
+</foreign-keys>
+
+
+</table>
+
+
+
+
+<table name="FKColumnDefinition" system="true">
+
+<columns>
+
+	<column name="FK_CONSTRAINT_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+   
+ 
+
+	<column name="FK_LOCAL_COL_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+	<column name="FK_REF_COL_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+
+        <column name="POSITION">
+                 <description>Denotes the position of the column in foreign key.Value starts from 1.</description>
+		<data-type>INTEGER</data-type>
+		<nullable>false</nullable>
+	</column>
+
+</columns>
+
+<primary-key name="FKColumnDefinition_PK1">
+	<primary-key-column>FK_CONSTRAINT_ID</primary-key-column>
+	<primary-key-column>FK_LOCAL_COL_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="FKColumnDefinition_FK1" reference-table-name="FKDefinition" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>FK_CONSTRAINT_ID</fk-local-column>
+				<fk-reference-column>FK_CONSTRAINT_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="FKColumnDefinition_FK2" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>FK_LOCAL_COL_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="FKColumnDefinition_FK3" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>FK_REF_COL_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+</foreign-keys> 
+
+</table>
+
+<table name="IndexDefinition" system="true">
+<description> 
+This table captures the indexes defined for a particular table. Although this is
+, by definition, not a constraint. Yet, to maintain the 'uniqueness' for names,
+this refers to the ConstraintDefinition table.
+</description>
+<columns>
+	<column name="INDEX_CONS_ID">
+		<data-type>BIGINT</data-type>
+		<nullable>false</nullable>
+	</column>
+
+	<column name="COLUMN_ID">
+		<data-type>BIGINT</data-type> 
+		<nullable>false</nullable>
+	</column>
+	
+	<column name="POSITION">
+        <description>Denotes the position of the column in index key. Value starts from 1.</description>
+		<data-type>INTEGER</data-type>
+		<nullable>false</nullable>
+	</column>
+	
+	<column name="SIZE">
+		<data-type>INTEGER</data-type>
+		<default-value>-1</default-value>
+		<nullable>false</nullable>
+	</column>
+	
+	<column name="ISASCENDING">
+		<data-type>BOOLEAN</data-type>
+		<default-value>true</default-value>
+		<nullable>false</nullable>
+	</column>
+	
+	<column name="ISNULLSFIRST">
+		<data-type>BOOLEAN</data-type>
+		<nullable>true</nullable>
+	</column>
+</columns>
+
+<primary-key name="IndexDefinition_PK">
+	<primary-key-column>INDEX_CONS_ID</primary-key-column>
+	<primary-key-column>COLUMN_ID</primary-key-column>
+</primary-key>
+
+<foreign-keys>
+	<foreign-key name="IndexDefinition_FK1" reference-table-name="ConstraintDefinition" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>INDEX_CONS_ID</fk-local-column>
+				<fk-reference-column>CONSTRAINT_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+	<foreign-key name="IndexDefinition_FK2" reference-table-name="ColumnDetails" isbidirectional="false">
+
+		<fk-columns>
+			<fk-column>
+				<fk-local-column>COLUMN_ID</fk-local-column>
+				<fk-reference-column>COLUMN_ID</fk-reference-column>
+			</fk-column>
+		</fk-columns>
+
+		<fk-constraints>ON-DELETE-CASCADE</fk-constraints>
+	</foreign-key>
+
+</foreign-keys> 
+</table>
+
+<table name="CustomAttributes" system="true">
+	<description>
+		This table will store the custom attributes of tables and columns 
+	</description>
+	
+	<columns>
+		<column name="CUSTOM_ATTR_ID">
+			<data-type>BIGINT</data-type>
+			<nullable>false</nullable>
+			<uniquevalue-generation>
+				<generator-name>CustomAttributes.CUSTOM_ATTR_ID</generator-name>
+			</uniquevalue-generation>
+		</column>
+		<column name="ATTRIBUTES">
+			<data-type>CHAR</data-type>
+			<max-size>70000</max-size>
+		</column>
+	</columns>
+
+	<primary-key name="CustomAttributes_PK">
+		<primary-key-column>CUSTOM_ATTR_ID</primary-key-column>
+	</primary-key>
+</table>
+
+	<table name="DBCredentialsAudit" system="true">
+		<columns>
+			<column name="USERNAME">
+				<data-type>CHAR</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="PASSWORD">
+				<data-type>SCHAR</data-type>
+				<nullable>false</nullable>
+			</column>
+			<column name="LAST_MODIFIED_TIME">
+				<data-type>TIMESTAMP</data-type>
+				<nullable>false</nullable>
+			</column>
+		</columns>
+		<primary-key name="DBCredentialsAudit_PK">
+			<primary-key-column>USERNAME</primary-key-column>
+		</primary-key>
+	</table>
+<!-- End Schema Browser -->
+
+
+
+</data-dictionary>

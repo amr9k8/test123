@@ -1,0 +1,41 @@
+package com.manageengine.ads.fw.webhook;
+
+public interface WebhookConstants {
+   String WEBHOOK_TEMPLATE_TABLE = "ADSWebhookTemplates";
+   String WEBHOOK_PARAMS_TABLE = "ADSWebhookParams";
+   String WEBHOOK_HEADERS_TABLE = "ADSWebhookHeaders";
+   String WEBHOOK_AUDIT_TABLE = "ADSWebhookAudit";
+   String WEBHOOK_ID = "WEBHOOK_ID";
+   String NAME = "NAME";
+   String DESCRIPTION = "DESCRIPTION";
+   String URL = "URL";
+   String STATUS = "STATUS";
+   String USER_ID = "USER_ID";
+   String CREATED_ON = "CREATED_ON";
+   String LAST_MODIFIED = "LAST_MODIFIED";
+   String METHOD = "METHOD";
+   String MESSAGE_TYPE = "MESSAGE_TYPE";
+   String MESSAGE_BODY = "MESSAGE_BODY";
+   String VALUE = "VALUE";
+   String PARAM_ID = "PARAM_ID";
+   String HEADER_ID = "HEADER_ID";
+   String AUDIT_ID = "AUDIT_ID";
+   String START_TIME = "START_TIME";
+   String STATUS_MSG = "STATUS_MSG";
+   String PARAM_NAME = "PARAM_NAME";
+   String PARAM_VALUE = "PARAM_VALUE";
+   String HEADER_NAME = "HEADER_NAME";
+   String HEADER_VALUE = "HEADER_VALUE";
+   int STATUS_ENABLED = 0;
+   int STATUS_DISABLED = 1;
+   String METHOD_GET = "GET";
+   String METHOD_POST = "POST";
+   String METHOD_DELETE = "DELETE";
+   String METHOD_PUT = "PUT";
+   int TYPE_NONE = 0;
+   int TYPE_JSON = 1;
+   int TYPE_XML = 2;
+   int STATUS_EXECUTING = 1;
+   int STATUS_SUCCESS = 2;
+   int STATUS_ERROR = 3;
+}

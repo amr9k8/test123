@@ -1,0 +1,1763 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+			http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd" version="3.1" metadata-complete="true">
+
+	<!--
+		Due to IE's bodyless POST behaviour, NTLMAuthFilter is configured as entry level filter to send a challenge response (401 with WWW-Authenticate header).
+		IE will request again with complete POST body after re-negotiation.
+		Ref: https://docs.microsoft.com/en-us/archive/blogs/ieinternals/challenge-response-authentication-and-zero-length-posts
+	-->
+	<filter>
+		<filter-name>NTLMAuthFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.sso.NTLMAuthFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>NTLMAuthFilter</filter-name>
+		<url-pattern>*.cc</url-pattern>
+		<url-pattern>*.do</url-pattern>
+		<url-pattern>/accounts/*</url-pattern>
+		<url-pattern>/ServletAPI/accounts/*</url-pattern>
+		<url-pattern>/ServletAPI/selfservice/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+
+	<filter>
+		<filter-name>Security Filter</filter-name>
+		<filter-class>com.adventnet.iam.security.SecurityFilter</filter-class>
+		<init-param>
+			<param-name>config-file</param-name>
+			<param-value>security/security.xml,security/security-customer.xml,../../../conf/security-common-onpremise.xml</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>Security Filter</filter-name>
+		<url-pattern>*</url-pattern>
+	</filter-mapping>
+
+	<!--
+		Configuring security filter for both direct request and internal forward for showLogin & adminLogin urls.
+		For eg, consider authorization.do is visited directly (possible from 6000 release as this URL is exposed to users), tomcat internally forwards
+		the request to login page configured for authentication. Because, authorization.do is under tomcats secured-context. CSRF cookie need to be set in this case.
+	-->
+	<filter-mapping>
+		<filter-name>Security Filter</filter-name>
+		<url-pattern>/showLogin.cc</url-pattern>
+		<url-pattern>/adminLogin.cc</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+	</filter-mapping>
+
+	<!--Tomcat7+ servers processes app specific filters before server specific ones. Hence moved AssociateCredential from conf/web.xml to here-->
+	<!-- Filter that will set Credential object in thread local -->
+	<filter>
+		<filter-name>AssociateCredential</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.AssociateCredential</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>AssociateCredential</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<!-- CAP Filter - Starts-->
+	<filter>
+		<filter-name>CAPFilter</filter-name>
+		<filter-class>com.manageengine.idmf.fw.conditionalaccess.filter.CAPFilter</filter-class>
+		<init-param>
+			<param-name>exclude</param-name>
+			<param-value>.*.css|.*.ico|.*.gif|.*.jpg|.*.png|.*\.xml|.*\.js|^|(/RestAPI/PMAgent/InitializeAgent).*|^(/RestAPI/PMAgent/PasswordSync).*|^(/jsp/AccessDenied.jsp).*|^(/accessDenied.cc).*|^(/jsp/mobile/mapp/AccessDenied.jsp).*|^(/adsf/jsp/common/RestAPIResponse.jsp).*</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>CAPFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<!-- CAP Filter - Ends-->
+	
+	<filter>
+		<filter-name>CredentialHandler</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.sso.CredentialHandler</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>CredentialHandler</filter-name>
+		<url-pattern>*.cc</url-pattern>
+		<url-pattern>*.do</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<filter>
+		<filter-name>EncodingFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.EncodingFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>EncodingFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<filter>
+		<filter-name>AuthorizationFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.AuthorizationFilter</filter-class>
+		<init-param>
+			<param-name>forward</param-name>
+			<param-value>/authorization.do</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>AuthorizationFilter</filter-name>
+		<url-pattern>*.cc</url-pattern>
+		<url-pattern>*.do</url-pattern>
+		<url-pattern>/j_security_check</url-pattern>
+		<url-pattern>/ServletAPI/*</url-pattern>
+		<url-pattern>/iamapps/ssologin/*</url-pattern>
+		<url-pattern>/iamapps/ssologout/*</url-pattern>
+		<url-pattern>/sso/oauth/*</url-pattern>
+		<url-pattern>/resources/dictionaries/*</url-pattern>
+		<url-pattern>/unAuth/OrganizationChart</url-pattern>
+		<url-pattern>/unAuth/EmployeeSearch</url-pattern>
+		<url-pattern>/webclient/index.html</url-pattern>
+		<url-pattern>/api/json/*</url-pattern>
+		<url-pattern>/RestAPI/WC/Clustering/*</url-pattern>
+		<url-pattern>/m/mSearch</url-pattern>
+		<url-pattern>/m/mMFARecovery</url-pattern>
+		<url-pattern>/m/mMFA</url-pattern>
+		<url-pattern>/m/mSelfChangePassword</url-pattern>
+		<url-pattern>/m/mEnrollment</url-pattern>
+		<url-pattern>/RestAPI/WC/JumpToAction</url-pattern>
+		<url-pattern>/RestAPI/WC/FeedbackAction</url-pattern>
+		<url-pattern>/RestAPI/WC/Promotion</url-pattern>
+		<url-pattern>/RestAPI/WC/Notification</url-pattern>
+		<url-pattern>/RestAPI/WC/MailSettings</url-pattern>
+		<url-pattern>/RestAPI/WC/OAuthSetting</url-pattern>
+		<url-pattern>/RestAPI/WC/AutoBackupAction</url-pattern>
+		<url-pattern>/RestAPI/WC/GetTableData</url-pattern>
+		<url-pattern>/LinkAccountCallback</url-pattern>
+		<url-pattern>/RestAPI/WC/PushNotification</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<!-- IDMF OIDC SSO Application Filter starts	-->
+	<filter>
+		<filter-name>IDMOAuthFilter</filter-name>
+		<filter-class>com.manageengine.idmf.fw.iamapps.filter.IDMOAuthFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>IDMOAuthFilter</filter-name>
+		<url-pattern>/sso/oauth/*</url-pattern>
+	</filter-mapping>
+	<!-- IDMF OIDC SSO Application Filter ends	-->
+	<filter>
+		<filter-name>DomainConfigFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.DomainConfigFilter</filter-class>
+		<init-param>
+			<param-name>forward</param-name>
+			<param-value>/errorPage.do</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>DomainConfigFilter</filter-name>
+		<url-pattern>*.do</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<filter>
+		<filter-name>AccountsConfigFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.AccountsConfigFilter</filter-class>
+		<init-param>
+			<param-name>forward</param-name>
+			<param-value>/</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>AccountsConfigFilter</filter-name>
+		<url-pattern>/accounts/*</url-pattern>
+		<url-pattern>/ServletAPI/accounts/initApplication</url-pattern>
+		<url-pattern>/ServletAPI/accounts/selfservice</url-pattern>
+		<url-pattern>/ServletAPI/accounts/mfa</url-pattern>
+		<url-pattern>/ServletAPI/accounts/umcp</url-pattern>
+		<url-pattern>/ServletAPI/accounts/disclaimer</url-pattern>
+		<url-pattern>/ServletAPI/accounts/enrollment</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<filter>
+		<filter-name>MobileFilter</filter-name>
+		<filter-class>com.adventnet.sym.common.filter.MobileFilter</filter-class>
+		<init-param>
+			<param-name>forward</param-name>
+			<param-value>/</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>MobileFilter</filter-name>
+		<url-pattern>/m/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<filter>
+		<filter-name>METrackFilter</filter-name>
+		<filter-class>com.manageengine.adssp.server.metrack.METrackFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>METrackFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<!-- ADS Framework Configuration - Starts-->
+	<!-- ADS Framework Filter - Starts-->
+	<filter>
+		<filter-name>ADSFilter</filter-name>
+		<filter-class>com.manageengine.ads.fw.filter.ADSFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>ADSFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+		<dispatcher>FORWARD</dispatcher>
+		<dispatcher>REQUEST</dispatcher>
+	</filter-mapping>
+	<!-- ADS Framework Filter - Ends-->
+	<!-- ADS Servlet Class to Authenticate the Handshake Key-->
+	<servlet>
+		<servlet-name>HSKeyAuthenticator</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.servlet.HSKeyAuthenticator</servlet-class>
+	</servlet>
+	<!-- ADS Servlet Class to Get Custom SSO Ticket-->
+	<servlet>
+		<servlet-name>GetSSOTicket</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.servlet.GetSSOTicket</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>UpdateProductDetails</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.servlet.UpdateProductDetails</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>GetProductVersion</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.servlet.GetProductVersion</servlet-class>
+	</servlet>
+	<servlet>
+    <servlet-name>ADSHACluster</servlet-name>
+    	<servlet-class>com.manageengine.ads.fw.ha.HAClusterServlet</servlet-class>
+	</servlet>         
+	<servlet>
+	    <servlet-name>fos.statusCheck</servlet-name>
+	    <servlet-class>com.zoho.clustering.agent.api.StatusCheck</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>MPM</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.mobile.mobilemanager.mdm.MDMTaskDispatcher</servlet-class>
+	</servlet>
+	<!-- ADS Framework Configuration - Ends-->
+	<context-param>
+		<param-name>defaultSkin</param-name>
+		<param-value>woody</param-value>
+	</context-param>
+	<context-param>
+		<param-name>useInstantFeedback</param-name>
+		<param-value>true</param-value>
+	</context-param>
+	<context-param>
+		<param-name>mailServerName</param-name>
+		<param-value>smtp</param-value>
+	</context-param>
+	<context-param>
+		<param-name>instantFeedbackAddress</param-name>
+		<param-value>support@admanagerplus.com</param-value>
+	</context-param>
+	<context-param>
+		<param-name>PARAMETER-ENCODING</param-name>
+		<param-value>UTF-8</param-value>
+	</context-param>
+	<servlet>
+		<servlet-name>action</servlet-name>
+		<servlet-class>org.apache.struts.action.ActionServlet</servlet-class>
+		<init-param>
+			<param-name>config</param-name>
+			<param-value>/WEB-INF/struts-config.xml, /WEB-INF/accounts-struts-config.xml, /WEB-INF/api-struts-config.xml, /WEB-INF/mobile/struts-config.xml</param-value>
+		</init-param>
+		<init-param>
+			<param-name>validate</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<init-param>
+			<param-name>chainConfig</param-name>
+			<param-value>org/apache/struts/tiles/chain-config.xml</param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet>
+		<servlet-name>ADSMServerStatusServlet</servlet-name>
+		<servlet-class>com.adventnet.sym.adsm.servlet.ADSMServerStatusServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>CaptchaServlet</servlet-name>
+		<servlet-class>com.manageengine.adssp.client.i18n.CaptchaServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>HtmlHandler</servlet-name>
+		<servlet-class>com.adventnet.sym.adsm.common.server.servlet.HtmlHandler</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>ProductConfigServlet</servlet-name>
+		<servlet-class>com.adventnet.sym.adsm.common.server.servlet.ProductConfigServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>AudioCaptcha</servlet-name>
+		<servlet-class>nl.captcha.servlet.AudioCaptchaServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>ServletAPI</servlet-name>
+		<servlet-class>com.manageengine.ads.fw.common.api.ServletAPI</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>JSONAPI</servlet-name>
+		<init-param>
+    		<param-name>readonly</param-name>
+    		<param-value>false</param-value>
+  		</init-param>
+		<servlet-class>com.manageengine.ads.fw.api.JSONAPIServlet</servlet-class>
+	</servlet>
+
+<!--
+Automatically created by Apache Tomcat JspC.
+-->
+
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.RestAPIResponse_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.RestAPIResponse_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.layout.EmbedDashboardError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.layout.EmbedDashboardError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.logout_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.authentication.logout_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthFormPost_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthFormPost_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Alert_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.common.Alert_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.AccessDenied_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.AccessDenied_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionDelimiter_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionDelimiter_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.DomainTile_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.DomainTile_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.onlineDemo_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.onlineDemo_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.SingleSignout_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.SingleSignout_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.SecurityParams_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.SecurityParams_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordPolicyRequirements_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordPolicyRequirements_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Status_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.common.Status_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.IPRestriction_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.IPRestriction_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.layout.LHSContainers_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.layout.LHSContainers_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserMustChangePassword_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserMustChangePassword_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.LoginFormSubmit_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.LoginFormSubmit_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.GlobalError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.GlobalError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.configuration.AgentStatus_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.configuration.AgentStatus_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.SamlIdPError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.SamlIdPError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.ServerStatus_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.ServerStatus_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.OrgChartLink_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.OrgChartLink_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.GlobalError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.common.GlobalError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UserDisclaimer_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UserDisclaimer_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CommonLoginForm_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CommonLoginForm_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.ThemeComponents_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.ThemeComponents_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.endpoint.Error_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.endpoint.Error_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.AgentPasswordSelfservice_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.AgentPasswordSelfservice_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.Exceptions_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.Exceptions_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADSecurityQA_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADSecurityQA_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.SessionExpire_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.SessionExpire_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.TagsImport_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.common.TagsImport_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordSelfServiceLayout_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordSelfServiceLayout_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionExpire_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionExpire_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.empsearch.ADSSearchBox_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.empsearch.ADSSearchBox_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.YubikeyAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.YubikeyAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADQuestions_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADQuestions_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.LiveChat_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.LiveChat_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.AccessDenied_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.AccessDenied_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.common.LanguageList_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.common.LanguageList_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MicrosoftAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MicrosoftAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.AppsPane_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.AppsPane_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.DuoAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.DuoAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RADIUSAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RADIUSAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MobileAuthCode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MobileAuthCode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.endpoint.Error_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.endpoint.Error_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CustomTOTPAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CustomTOTPAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.SecureLinkMFAResponse_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.SecureLinkMFAResponse_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.embed_002dresource.EmbedGraph_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.embed_002dresource.EmbedGraph_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.embed_002dresource.EmbedDashboard_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.embed_002dresource.EmbedDashboard_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ZohoOneAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ZohoOneAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.appspane.AppsPane_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.appspane.AppsPane_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.BackupVerificationCode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.BackupVerificationCode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ResetPassword_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ResetPassword_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.DuoEnrollment_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.DuoEnrollment_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.FIDOAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.FIDOAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.CustomTOTPAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.CustomTOTPAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.VerificationCode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.VerificationCode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MicrosoftAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MicrosoftAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.QARegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.QARegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.YubikeyAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.YubikeyAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseRecipient_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseRecipient_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerifyUser_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerifyUser_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserDisclaimer_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserDisclaimer_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MobileAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MobileAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.LayoutComponents_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.LayoutComponents_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLLogin_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLLogin_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.BackupVerificationCode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.BackupVerificationCode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RSAAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RSAAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerificationCode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerificationCode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.directoryupdate.employeesearch.EmployeeSearch_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.directoryupdate.employeesearch.EmployeeSearch_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.index_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.index_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.OfflineEnrollment_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.OfflineEnrollment_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SecurityQA_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SecurityQA_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseVerifyMode_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseVerifyMode_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.login_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.authentication.login_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UnlockAccount_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UnlockAccount_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.RSAAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.authentication.RSAAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.reports.PrintableView_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.reports.PrintableView_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.accounts.SessionExpire_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.accounts.SessionExpire_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.MachineMFAResponse_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.MachineMFAResponse_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Captcha_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.common.Captcha_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ZohoOneAuthenticator_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ZohoOneAuthenticator_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.common.AppsPaneHome_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.common.AppsPaneHome_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.logout_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.logout_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.tabcomponent.LicenseError_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.tabcomponent.LicenseError_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.EmployeeSearch_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.EmployeeSearch_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ChangePassword_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ChangePassword_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.FIDOAuthRegister_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.FIDOAuthRegister_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.mpm.Authentication_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.mpm.Authentication_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.Enrollment_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.Enrollment_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.showLogin_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.showLogin_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.appspane.AppsHome_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.adsf.jsp.common.appspane.AppsHome_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.DomainLogin_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.DomainLogin_jsp</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>org.apache.jsp.jsp.login_jsp</servlet-name>
+        <servlet-class>org.apache.jsp.jsp.login_jsp</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.RestAPIResponse_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/RestAPIResponse.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.layout.EmbedDashboardError_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/layout/EmbedDashboardError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.logout_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/authentication/logout.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthFormPost_jsp</servlet-name>
+        <url-pattern>/jsp/selfservice/iamapps/sso/OAuthFormPost.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Alert_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/common/Alert.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.AccessDenied_jsp</servlet-name>
+        <url-pattern>/jsp/AccessDenied.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.OAuthError_jsp</servlet-name>
+        <url-pattern>/jsp/selfservice/iamapps/sso/OAuthError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLError_jsp</servlet-name>
+        <url-pattern>/jsp/selfservice/iamapps/sso/SSOSAMLError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionDelimiter_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/SessionDelimiter.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.DomainTile_jsp</servlet-name>
+        <url-pattern>/jsp/DomainTile.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.onlineDemo_jsp</servlet-name>
+        <url-pattern>/jsp/onlineDemo.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.SingleSignout_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/SingleSignout.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.SecurityParams_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/SecurityParams.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordPolicyRequirements_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/PasswordPolicyRequirements.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Status_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/common/Status.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.IPRestriction_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/IPRestriction.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.layout.LHSContainers_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/layout/LHSContainers.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserMustChangePassword_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/UserMustChangePassword.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.LoginFormSubmit_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/LoginFormSubmit.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.GlobalError_jsp</servlet-name>
+        <url-pattern>/jsp/GlobalError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.configuration.AgentStatus_jsp</servlet-name>
+        <url-pattern>/jsp/configuration/AgentStatus.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.SamlIdPError_jsp</servlet-name>
+        <url-pattern>/jsp/SamlIdPError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.ServerStatus_jsp</servlet-name>
+        <url-pattern>/jsp/ServerStatus.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.OrgChartLink_jsp</servlet-name>
+        <url-pattern>/jsp/OrgChartLink.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.GlobalError_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/common/GlobalError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UserDisclaimer_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/UserDisclaimer.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CommonLoginForm_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/CommonLoginForm.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.ThemeComponents_jsp</servlet-name>
+        <url-pattern>/jsp/ThemeComponents.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.endpoint.Error_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/endpoint/Error.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.AgentPasswordSelfservice_jsp</servlet-name>
+        <url-pattern>/jsp/AgentPasswordSelfservice.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.Exceptions_jsp</servlet-name>
+        <url-pattern>/jsp/Exceptions.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADSecurityQA_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ADSecurityQA.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.SessionExpire_jsp</servlet-name>
+        <url-pattern>/jsp/SessionExpire.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.TagsImport_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/common/TagsImport.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.PasswordSelfServiceLayout_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/PasswordSelfServiceLayout.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SessionExpire_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/SessionExpire.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.empsearch.ADSSearchBox_jsp</servlet-name>
+        <url-pattern>/jsp/empsearch/ADSSearchBox.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.YubikeyAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/YubikeyAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ADQuestions_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ADQuestions.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.LiveChat_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/LiveChat.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.AccessDenied_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/AccessDenied.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.common.LanguageList_jsp</servlet-name>
+        <url-pattern>/jsp/common/LanguageList.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MicrosoftAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/MicrosoftAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.AppsPane_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/AppsPane.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.DuoAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/DuoAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RADIUSAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/RADIUSAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.MobileAuthCode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/MobileAuthCode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.endpoint.Error_jsp</servlet-name>
+        <url-pattern>/jsp/endpoint/Error.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.CustomTOTPAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/CustomTOTPAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.SecureLinkMFAResponse_jsp</servlet-name>
+        <url-pattern>/jsp/SecureLinkMFAResponse.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.embed_002dresource.EmbedGraph_jsp</servlet-name>
+        <url-pattern>/jsp/embed-resource/EmbedGraph.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.embed_002dresource.EmbedDashboard_jsp</servlet-name>
+        <url-pattern>/jsp/embed-resource/EmbedDashboard.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ZohoOneAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/ZohoOneAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.appspane.AppsPane_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/appspane/AppsPane.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.BackupVerificationCode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/BackupVerificationCode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ResetPassword_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ResetPassword.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.DuoEnrollment_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/DuoEnrollment.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.FIDOAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/FIDOAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.CustomTOTPAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/CustomTOTPAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.VerificationCode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/VerificationCode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MicrosoftAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/MicrosoftAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.QARegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/QARegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.YubikeyAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/YubikeyAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseRecipient_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ChooseRecipient.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerifyUser_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/VerifyUser.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.UserDisclaimer_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/UserDisclaimer.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.MobileAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/MobileAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.LayoutComponents_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/LayoutComponents.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.selfservice.iamapps.sso.SSOSAMLLogin_jsp</servlet-name>
+        <url-pattern>/jsp/selfservice/iamapps/sso/SSOSAMLLogin.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.BackupVerificationCode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/BackupVerificationCode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.RSAAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/RSAAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.VerificationCode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/VerificationCode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.directoryupdate.employeesearch.EmployeeSearch_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/directoryupdate/employeesearch/EmployeeSearch.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.index_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/index.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.OfflineEnrollment_jsp</servlet-name>
+        <url-pattern>/jsp/OfflineEnrollment.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.SecurityQA_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/SecurityQA.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ChooseVerifyMode_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ChooseVerifyMode.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.login_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/authentication/login.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.UnlockAccount_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/UnlockAccount.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.authentication.RSAAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/authentication/RSAAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.reports.PrintableView_jsp</servlet-name>
+        <url-pattern>/jsp/reports/PrintableView.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.accounts.SessionExpire_jsp</servlet-name>
+        <url-pattern>/jsp/accounts/SessionExpire.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.MachineMFAResponse_jsp</servlet-name>
+        <url-pattern>/jsp/MachineMFAResponse.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.common.Captcha_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/common/Captcha.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.accounts.ZohoOneAuthenticator_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/accounts/ZohoOneAuthenticator.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.common.AppsPaneHome_jsp</servlet-name>
+        <url-pattern>/jsp/common/AppsPaneHome.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.logout_jsp</servlet-name>
+        <url-pattern>/jsp/logout.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.tabcomponent.LicenseError_jsp</servlet-name>
+        <url-pattern>/jsp/tabcomponent/LicenseError.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.EmployeeSearch_jsp</servlet-name>
+        <url-pattern>/jsp/EmployeeSearch.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.ChangePassword_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/ChangePassword.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.FIDOAuthRegister_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/FIDOAuthRegister.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.mpm.Authentication_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/mpm/Authentication.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.mobile.mapp.passwordselfservice.selfservice.Enrollment_jsp</servlet-name>
+        <url-pattern>/jsp/mobile/mapp/passwordselfservice/selfservice/Enrollment.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.showLogin_jsp</servlet-name>
+        <url-pattern>/jsp/showLogin.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.adsf.jsp.common.appspane.AppsHome_jsp</servlet-name>
+        <url-pattern>/adsf/jsp/common/appspane/AppsHome.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.DomainLogin_jsp</servlet-name>
+        <url-pattern>/jsp/DomainLogin.jsp</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>org.apache.jsp.jsp.login_jsp</servlet-name>
+        <url-pattern>/jsp/login.jsp</url-pattern>
+    </servlet-mapping>
+
+<!--
+End of content automatically created by Apache Tomcat JspC.
+-->
+
+
+<servlet-mapping>
+	<servlet-name>AudioCaptcha</servlet-name>
+	<url-pattern>/static/audio.wav</url-pattern>
+</servlet-mapping>
+<!-- ADS Servlet Mapping - Starts-->
+<servlet-mapping>
+	<servlet-name>action</servlet-name>
+	<url-pattern>/RestAPI/*</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>action</servlet-name>
+	<url-pattern>/m/*</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>MPM</servlet-name>
+	<url-pattern>/MPMcheckin</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>MPM</servlet-name>
+	<url-pattern>/MPMFetchTask</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>HSKeyAuthenticator</servlet-name>
+	<url-pattern>/servlet/HSKeyAuthenticator</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>GetSSOTicket</servlet-name>
+	<url-pattern>/servlet/GetSSOTicket</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>UpdateProductDetails</servlet-name>
+	<url-pattern>/servlet/UpdateProductDetails</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>GetProductVersion</servlet-name>
+	<url-pattern>/servlet/GetProductVersion</url-pattern>
+</servlet-mapping>
+<!--High Availablity servelt mapping starts-->
+<servlet-mapping>
+    <servlet-name>ADSHACluster</servlet-name>
+    <url-pattern>/servlet/ADSHACluster</url-pattern>
+</servlet-mapping>	
+<servlet-mapping>
+	<servlet-name>fos.statusCheck</servlet-name>
+	<url-pattern>/fos/statuscheck</url-pattern>
+</servlet-mapping>
+<servlet>
+      <servlet-name>FWServletAPI</servlet-name>
+      <servlet-class>com.manageengine.ads.fw.common.api.ServletAPI</servlet-class>
+</servlet>
+<servlet-mapping>
+      <servlet-name>FWServletAPI</servlet-name>
+      <url-pattern>/RestAPI/HAAPI/updateHostNameInChildProducts</url-pattern>
+</servlet-mapping>
+
+
+
+<!--High Availablity servelt mapping ends-->
+<servlet-mapping>
+	<servlet-name>ServletAPI</servlet-name>
+	<url-pattern>/ServletAPI/*</url-pattern>
+	<url-pattern>/m/mMFA</url-pattern>
+	<url-pattern>/m/mSelfService</url-pattern>
+	<url-pattern>/m/mLoginAction</url-pattern>
+	<url-pattern>/RestAPI/WC/Clustering/*</url-pattern>
+	<url-pattern>/RestAPI/Clustering/startClusterInSecondary</url-pattern>
+	<url-pattern>/RestAPI/WC/AutoBackupAction</url-pattern>
+	<url-pattern>/RestAPI/WC/Notification</url-pattern>
+	<url-pattern>/RestAPI/logonagent/*</url-pattern>
+	<url-pattern>/RestAPI/EmbedGraph</url-pattern>
+	<url-pattern>/RestAPI/EmbedDashboard</url-pattern>
+	<url-pattern>/RestAPI/ADSEmbedLayout</url-pattern>
+	<url-pattern>/RestAPI/WC/MailSettings</url-pattern>
+	<url-pattern>/RestAPI/WC/OAuthSetting</url-pattern>
+	<url-pattern>/RestAPI/WC/PushNotification</url-pattern>
+	<url-pattern>/RestAPI/CentralisedTechnician</url-pattern>
+	<url-pattern>/RestAPI/GetProductVersion</url-pattern>
+	<url-pattern>/RestAPI/WC/GetTableData</url-pattern>
+	<url-pattern>/RestAPI/getLicenseConsumptionDetails</url-pattern>
+	<url-pattern>/AppsPane.do</url-pattern>
+	<url-pattern>/LinkAccountCallback</url-pattern>
+</servlet-mapping>
+
+<servlet-mapping>
+	<servlet-name>JSONAPI</servlet-name>
+	<url-pattern>/api/json/*</url-pattern>
+</servlet-mapping>
+
+
+<!-- ADS Servlet Mapping - Ends-->
+<servlet-mapping>
+	<servlet-name>action</servlet-name>
+	<url-pattern>*.cc</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>action</servlet-name>
+	<url-pattern>*.do</url-pattern>
+</servlet-mapping>
+
+<security-constraint>
+	<web-resource-collection>
+		<web-resource-name>Blocked Resources</web-resource-name>
+		<url-pattern>/jsp/*</url-pattern>
+		<url-pattern>/adsf/jsp/*</url-pattern>
+		<url-pattern>*.xml</url-pattern>
+		<url-pattern>/resources/jasperreports/*</url-pattern>
+		<url-pattern>/resources/jasperxml/*</url-pattern>
+		<url-pattern>/mail_attachments/*</url-pattern> 
+		<url-pattern>/resources/dictionaries/*</url-pattern>
+	</web-resource-collection>
+	<auth-constraint/>
+</security-constraint>
+
+<security-constraint>
+	<web-resource-collection>
+		<web-resource-name>Secured Core Context</web-resource-name>
+		<url-pattern>/webclient/index.html</url-pattern>
+		<url-pattern>/api/json/*</url-pattern>
+		<url-pattern>/RestAPI/WC/Clustering/*</url-pattern>
+	</web-resource-collection>
+	<auth-constraint>
+		<role-name>*</role-name>
+	</auth-constraint>
+</security-constraint>
+<security-constraint>
+<!-- When adding urls to this web-resource-collection, it should be added to default allowed URLs in FilterHandler -->
+	<web-resource-collection>
+		<web-resource-name>UnSecured Core Context</web-resource-name>
+			<url-pattern>/ServletAPI/mfa/radius/preauth</url-pattern>
+			<url-pattern>/ServletAPI/mfa/radius/auth</url-pattern>
+			<url-pattern>/ServletAPI/mfa/radius/authstatus</url-pattern>
+		</web-resource-collection>
+	<user-data-constraint>
+		<transport-guarantee>NONE</transport-guarantee>
+	</user-data-constraint>
+</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Secured Core Context</web-resource-name>
+			<url-pattern>*.do</url-pattern>
+			<url-pattern>/webclient/index.html#/*</url-pattern>
+			<url-pattern>/ServletAPI/*</url-pattern>
+			<url-pattern>/RestAPI/WC/*</url-pattern>
+			<url-pattern>/Certificates/*</url-pattern>
+			<url-pattern>/html/*</url-pattern>
+			<url-pattern>/accounts/*</url-pattern>
+			<url-pattern>/iamapps/*</url-pattern>
+			<url-pattern>*.cc</url-pattern>
+			<url-pattern>/IDMOAuthSSOAuthenticator</url-pattern>
+			<url-pattern>/IDMSSOSAMLAuthenticator</url-pattern>
+			<url-pattern>/LinkAccountCallback</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>*</role-name>
+		</auth-constraint>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Secured Core Context</web-resource-name>
+			<url-pattern>/m/mAuthorization.do</url-pattern>
+			<url-pattern>/m/mSelfChangePassword</url-pattern>
+			<url-pattern>/m/mEnrollment</url-pattern>
+			<url-pattern>/m/mMFARecovery</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>*</role-name>
+		</auth-constraint>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>UnSecured Core Context</web-resource-name>
+			<url-pattern>/m</url-pattern>
+			<url-pattern>/m/</url-pattern>
+			<url-pattern>/m/home</url-pattern>
+			<url-pattern>/m/mSearch</url-pattern>
+			<url-pattern>/m/mLogin</url-pattern>
+			<url-pattern>/m/mErrorPage</url-pattern>
+			<url-pattern>/m/mSessionExpiry</url-pattern>
+			<url-pattern>/m/mDeviceEnrollment</url-pattern>
+			<url-pattern>/m/mUserMustChangePwd</url-pattern>
+			<url-pattern>/m/mDisclaimer</url-pattern>
+			<url-pattern>/m/mSelfService</url-pattern>
+			<url-pattern>/m/mMFA</url-pattern>
+			<url-pattern>/m/mLoginAction</url-pattern>
+			<url-pattern>/m/mLogout</url-pattern>
+		</web-resource-collection>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<!-- When adding urls to this web-resource-collection, it should be added to default allowed URLs in FilterHandler -->
+		<web-resource-collection>
+			<web-resource-name>UnSecured Core Context</web-resource-name>
+			<url-pattern>/accounts/Reset</url-pattern>
+			<url-pattern>/accounts/UnLock</url-pattern>
+			<url-pattern>/accounts/SessionExpiry</url-pattern>
+			<url-pattern>/accounts/SecureLink</url-pattern>
+			<url-pattern>/accounts/secureLink</url-pattern>
+			<url-pattern>/accounts/authVerify</url-pattern>
+			<url-pattern>/accounts/umcp</url-pattern>
+			<url-pattern>/accounts/disclaimer</url-pattern>
+			<url-pattern>/ServletAPI/accounts/initApplication</url-pattern>
+			<url-pattern>/ServletAPI/accounts/selfservice</url-pattern>
+			<url-pattern>/ServletAPI/accounts/mfa</url-pattern>
+			<url-pattern>/ServletAPI/accounts/checkStatus</url-pattern>
+			<url-pattern>/ServletAPI/accounts/umcp</url-pattern>
+			<url-pattern>/ServletAPI/accounts/disclaimer</url-pattern>
+			<url-pattern>/ServletAPI/accounts/enrollment</url-pattern>
+			<url-pattern>/ServletAPI/accounts/login</url-pattern>
+			<url-pattern>/ServletAPI/accounts/checkDuoV4Status</url-pattern>
+			<url-pattern>/ServletAPI/accounts/clearDuoV4Status</url-pattern>
+			<url-pattern>/ServletAPI/accounts/ping</url-pattern>
+			<url-pattern>/ServletAPI/i18n/getI18NKeys</url-pattern>
+			<url-pattern>/ServletAPI/header/getHeaderElements</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/stopSearch</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/showResult</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/organizationChart/getAllManagers</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/organizationChart/getUserProperties</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/organizationChart/getDirectReports</url-pattern>
+			<url-pattern>/ServletAPI/DirSearch/initSearch</url-pattern>
+			<url-pattern>/ServletAPI/dashboard/loadDashboardContainer</url-pattern>
+			<url-pattern>/ServletAPI/dashboard/loadAllDashboardContainers</url-pattern>
+			<url-pattern>/RestAPI/Clustering/startClusterInSecondary</url-pattern>
+			<url-pattern>/404.do</url-pattern>
+		</web-resource-collection>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>UnSecured Core Context</web-resource-name>
+			<url-pattern>/iamapps/ssologin/*</url-pattern>
+			<url-pattern>/iamapps/ssologout/*</url-pattern>
+		</web-resource-collection>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>UnSecured Core Context</web-resource-name>
+			<url-pattern>/showLogin.cc</url-pattern>
+			<url-pattern>/adminLogin.cc</url-pattern>
+			<url-pattern>/AccountsSignOut.cc</url-pattern>
+			<url-pattern>/LicenseError.cc</url-pattern>
+			<url-pattern>/UnAuthAction.cc</url-pattern>
+			<url-pattern>/LanguageList.cc</url-pattern>
+			<url-pattern>/EmpSearch.cc</url-pattern>
+			<url-pattern>/accessDenied.cc</url-pattern>
+			<url-pattern>/AgentStatusUpdate.cc</url-pattern>
+			<url-pattern>/MachineMFAResponse.cc</url-pattern>
+			<url-pattern>/AgentPasswordSelfService.cc</url-pattern>
+			<url-pattern>/AccountSession.cc</url-pattern>
+			<url-pattern>/SecureLinkMFAResponse.cc</url-pattern>
+			<url-pattern>/CheckEnrollment.cc</url-pattern>
+			<url-pattern>/OrgChartLink.cc</url-pattern>
+			<url-pattern>/EPMFAErrorPage.cc</url-pattern>
+		</web-resource-collection>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>UnSecured Core Context</web-resource-name>
+				<url-pattern>/html/index.html</url-pattern>
+				<url-pattern>/html/ResetUnlock.html</url-pattern>
+				<url-pattern>/html/SSL.html</url-pattern>
+				<url-pattern>/html/thankyou.html</url-pattern>
+				<url-pattern>/html/promotion/ad360.html</url-pattern>
+				<url-pattern>/html/promotion/adap.html</url-pattern>
+				<url-pattern>/html/promotion/admp.html</url-pattern>
+				<url-pattern>/html/promotion/erp.html</url-pattern>
+				<url-pattern>/html/promotion/o365.html</url-pattern>
+				<url-pattern>/html/promotion/sdp.html</url-pattern>
+				<url-pattern>/html/promotion/images/ad360-jump-to-page-sprite.png</url-pattern>
+				<url-pattern>/html/promotion/images/adap-jump-bg.png</url-pattern>
+				<url-pattern>/html/promotion/images/adap-jump-to-bird-eye-view-of-adaudit-plus.png</url-pattern>
+				<url-pattern>/html/promotion/images/adap-jump-to-sprite.png</url-pattern>
+				<url-pattern>/html/promotion/images/admp-jumpto-cta-bg.png</url-pattern>
+				<url-pattern>/html/promotion/images/admp-jumpto-demo-screenshot.jpg</url-pattern>
+				<url-pattern>/html/promotion/images/admp-jumpto-sprite.png</url-pattern>
+				<url-pattern>/html/promotion/images/erp-jump-to-page-sprite.png</url-pattern>
+				<url-pattern>/html/promotion/images/favicon.ico</url-pattern>
+				<url-pattern>/html/promotion/images/o365-jumpto-logo.png</url-pattern>
+				<url-pattern>/html/promotion/images/o365-jumpto.png</url-pattern>
+				<url-pattern>/html/promotion/images/sd-downloadtrial.gif</url-pattern>
+				<url-pattern>/html/promotion/images/sd-onlinedemo.gif</url-pattern>
+				<url-pattern>/html/promotion/images/sdpreports.gif</url-pattern>
+				<url-pattern>/html/promotion/images/servicedeskbg.gif</url-pattern>
+				<url-pattern>/html/promotion/images/servicedesklogo1.gif</url-pattern>
+				<url-pattern>/html/promotion/images/servicedesklogo2.gif</url-pattern>
+				<url-pattern>/html/promotion/js/jumpto-jquery.js</url-pattern>
+				<url-pattern>/html/promotion/styles/o365-styles.css</url-pattern>
+		</web-resource-collection>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+	<!--
+servlet-mapping>
+<servlet-name>action</servlet-name>
+<url-pattern>*.adsm</url-pattern>
+</servlet-mapping
+	-->
+<servlet-mapping>
+	<servlet-name>ADSMServerStatusServlet</servlet-name>
+	<url-pattern>/servlet/ADSMServerStatusServlet</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>CaptchaServlet</servlet-name>
+	<url-pattern>/static/hip.jpg</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>HtmlHandler</servlet-name>
+	<url-pattern>*.html</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>ProductConfigServlet</servlet-name>
+	<url-pattern>/servlet/ProductConfig</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>SSOSAMLServlet</servlet-name>
+	<servlet-class>com.adventnet.sym.adsm.common.webclient.selfservice.iamapps.sso.SSOSAMLServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>SSOSAMLServlet</servlet-name>
+	<url-pattern>/iamapps/ssologin/*</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>SSOSAMLServlet</servlet-name>
+	<url-pattern>/iamapps/ssologout/*</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>IDMSAMLAuthenticationServlet</servlet-name>
+	<servlet-class>com.manageengine.idmf.fw.iamapps.client.saml.IDMSAMLAuthenticationServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>IDMSAMLAuthenticationServlet</servlet-name>
+	<url-pattern>/IDMSSOSAMLAuthenticator</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>IDMPostAuthorizationServlet</servlet-name>
+<servlet-class>com.manageengine.idmf.fw.iamapps.client.oauth.IDMPostAuthorizationServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>IDMPostAuthorizationServlet</servlet-name>
+<url-pattern>/IDMOAuthSSOAuthenticator</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>IDMOAuthApiValidationServlet</servlet-name>
+<servlet-class>com.manageengine.idmf.fw.iamapps.client.oauth.IDMOAuthApiValidationServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>IDMOAuthApiValidationServlet</servlet-name>
+<url-pattern>/sso/oauth/*</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>SAMLIDPAuthServlet</servlet-name>
+	<servlet-class>com.manageengine.ads.fw.iamapps.handler.sso.idpauth.SAMLIDPAuthServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>SAMLIDPAuthServlet</servlet-name>
+	<url-pattern>/samlLogin/*</url-pattern>
+</servlet-mapping>
+<servlet-mapping>
+	<servlet-name>SAMLIDPAuthServlet</servlet-name>
+	<url-pattern>/samlLogout/*</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>DuoCallback</servlet-name>
+	<servlet-class>com.manageengine.adssp.client.mfa.DuoCallbackServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>DuoCallback</servlet-name>
+	<url-pattern>/DuoCallback</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>OAuthCallback</servlet-name>
+<servlet-class>com.manageengine.adssp.client.admin.OAuthCallBackServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>OAuthCallback</servlet-name>
+<url-pattern>/OAuthCallback</url-pattern>
+</servlet-mapping>
+
+<servlet>
+	<servlet-name>SecureLinkServlet</servlet-name>
+	<servlet-class>com.manageengine.adssp.client.selfservice.pss.PasswordSelfServiceServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>SecureLinkServlet</servlet-name>
+	<url-pattern>/accounts/secureLink</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>AccountsServlet</servlet-name>
+	<jsp-file>/selfservice/index.html</jsp-file>
+</servlet>
+<servlet-mapping>
+	<servlet-name>AccountsServlet</servlet-name>
+	<url-pattern>/accounts/umcp</url-pattern>
+	<url-pattern>/accounts/disclaimer</url-pattern>
+	<url-pattern>/accounts/authVerify</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>PPEServlet</servlet-name>
+	<servlet-class>com.manageengine.adssp.client.configuration.PPEServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>PPEServlet</servlet-name>
+	<url-pattern>/PasswordPolicyEnforcer/validatePPE</url-pattern>
+</servlet-mapping>
+<servlet>
+	<servlet-name>ADSSPExceptionParser</servlet-name>
+	<servlet-class>com.manageengine.adssp.server.exception.ADSSPExceptionParser</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>ADSSPExceptionParser</servlet-name>
+	<url-pattern>/Exception</url-pattern>
+</servlet-mapping>
+<welcome-file-list>
+	<welcome-file>html/index.html</welcome-file>
+</welcome-file-list>
+<login-config>
+	<auth-method>CUSTOMFORM856</auth-method>
+	<form-login-config>
+		<form-login-page>/showLogin.cc?action=authenticationRequired</form-login-page>
+		<form-error-page>/showLogin.cc?action=authenticationFailed</form-error-page>
+	</form-login-config>
+</login-config>
+<error-page>
+	<exception-type>java.lang.Throwable</exception-type>
+	<location>/Exception</location>
+</error-page>
+<error-page>
+	<error-code>403</error-code>
+	<location>/Exception</location>
+</error-page>
+<error-page>
+	<error-code>404</error-code>
+	<location>/Exception</location>
+</error-page>
+<error-page>
+	<error-code>400</error-code>
+	<location>/Exception</location>
+</error-page>
+<error-page>
+	<error-code>500</error-code>
+	<location>/Exception</location>
+</error-page>
+
+</web-app>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+	<!-- $Id$ -->
+	<!DOCTYPE
+ struts-config PUBLIC
+          "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+"http://struts.apache.org/dtds/struts-config_1_3.dtd" 
+	>
+<struts-config>
+	<form-beans>
+		<form-bean name="LoginBean" type="org.apache.struts.validator.DynaValidatorForm">
+			<form-property name="OPERATION" type="java.lang.String" initial="null"/>
+			<form-property name="USERNAME" type="java.lang.String" initial="null"/>
+			<form-property name="DOMAIN_NAME" type="java.lang.String" initial="null"/>
+			<form-property name="DOMAIN_FLAT_NAME" type="java.lang.String" initial="null"/>
+			<form-property name="OBJECT_SID" type="java.lang.String" initial="null"/>
+			<form-property name="OBJECT_GUID" type="java.lang.String" initial="null"/>
+			<form-property name="USER_DN" type="java.lang.String" initial="null"/>
+			<form-property name="LOGIN_ID" type="java.lang.Long" initial="0"/>
+			<form-property name="POLICY_ID" type="java.lang.Long" initial="0"/>
+			<form-property name="IS_RECIPIENT_CHOSEN" type="java.lang.Boolean" initial="false"/>
+			<form-property name="IS_CODE_VERIFIED" type="java.lang.Boolean" initial="false"/>
+			<form-property name="IS_ANSWERS_VERIFIED" type="java.lang.Boolean" initial="false"/>
+			<form-property name="isGina" type="java.lang.String" initial="No"/>
+			<form-property name="QUESTIONLIST" type="java.util.ArrayList"/>
+			<form-property name="QUE_SHOW_LIST" type="java.util.ArrayList"/>
+			<form-property name="SEC_QUE_ANSWERED" type="java.util.ArrayList"/>
+			<form-property name="OTHER_EMAIL" type="org.json.JSONObject"/>
+			<form-property name="OTHER_MOBILE" type="org.json.JSONObject"/>
+			<form-property name="CONFIRM_ANS" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_EUL" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_UV" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_QA" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_RU" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_CH" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_RSA" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_RADIUS" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_TOTP" type="java.lang.String" initial="null"/>
+			<form-property name="HIDE_CAPTCHA_AD_SEC_QA" type="java.lang.String" initial="null"/>
+			<form-property name="SESSION_EXPIRY_TIME" type="java.lang.String" initial="null"/>
+			<form-property name="VERIFICATION_CODE" type="java.lang.String" initial="null"/>
+			<form-property name="SEND_VIA" type="java.lang.String" initial="null"/>
+			<form-property name="RECIPIENT_ADDRESS" type="java.lang.String" initial="null"/>
+			<form-property name="isEnrolled" type="java.lang.Boolean" initial="true"/>
+			<form-property name="ChooseMode" type="java.lang.Boolean" initial="false"/>
+			<form-property name="IS_RETRY_ENABLED" type="java.lang.String" initial="null"/>
+			<form-property name="IS_WF_ENABLED" type="java.lang.String" initial="null"/>
+			<form-property name="OPERATION_FAILED" type="java.lang.String" initial="null"/>
+			<form-property name="AD_SECURITY_QUE_LIST" type="java.util.ArrayList"/>
+			<form-property name="AD_QUE_SHOW_LIST" type="java.util.ArrayList"/>
+			<form-property name="AD_SEC_QUE_ANSWERED" type="java.util.ArrayList"/>
+			<form-property name="ENABLE_MOBILE_AUTH" type="java.lang.String" initial="null"/>
+			<form-property name="FORWARD" type="java.lang.String" initial="null"/>
+			<form-property name="FORWARDLIST" type="java.util.ArrayList"/>
+		</form-bean>
+	</form-beans>
+	<action-mappings>
+		<!--Enter User Pages (Reset & Unlock)-->
+		<action path="/Reset" type="com.adventnet.sym.adsm.common.webclient.accounts.EnterUser" name="LoginBean" parameter="methodToCall" scope="session" validate="false">
+			<forward name="success" path="/jsp/accounts/EnterUser.jsp"/>
+			<forward name="LicenseError" path="/jsp/tabcomponent/LicenseError.jsp?backToHome=true"/>
+		</action>
+		<action path="/UnLock" type="com.adventnet.sym.adsm.common.webclient.accounts.EnterUser" name="LoginBean" parameter="methodToCall" scope="session" validate="false">
+			<forward name="success" path="/jsp/accounts/EnterUser.jsp"/>
+			<forward name="LicenseError" path="/jsp/tabcomponent/LicenseError.jsp?backToHome=true"/>
+		</action>
+		<!--Password Self Service Forward Pages-->
+		<action path="/PasswordSelfService" type="com.adventnet.sym.adsm.common.webclient.accounts.PasswordSelfService" parameter="methodToCall" scope="session" validate="false">
+			<forward name="EnterUserRP" path="/accounts/Reset"/>
+			<forward name="EnterUserUA" path="/accounts/UnLock"/>
+			<forward name="EnterUserRPGina" path="/accounts/Reset?isGina=yes"/>
+			<forward name="EnterUserUAGina" path="/accounts/UnLock?isGina=yes"/>
+			<forward name="mPasswordSelfService" path="/mPasswordSelfService.do"/>
+			<forward name="mSessionExpiry" path="/mSessionExpiry.do"/>
+			<forward name="LicenseError" path="/jsp/tabcomponent/LicenseError.jsp?backToHome=true"/>
+			<forward name="SessionExpire" path="/jsp/accounts/SessionExpire.jsp"/>
+		</action>
+		<!--Account Sign Out Page (Cancel)-->
+		<action path="/AccountsSignOut" forward="/jsp/logout.jsp"/>
+		<action path="/samlMFAAuth" type="com.adventnet.sym.adsm.common.webclient.accounts.PasswordSelfService" name="LoginBean" parameter="methodToCall" scope="session" validate="false">
+			<forward name="EnterUserRP" path="/accounts/Reset"/>
+			<forward name="EnterUserUA" path="/accounts/UnLock"/>
+			<forward name="EnterUserRPGina" path="/accounts/Reset?isGina=yes"/>
+			<forward name="EnterUserUAGina" path="/accounts/UnLock?isGina=yes"/>
+			<forward name="mPasswordSelfService" path="/mPasswordSelfService.do"/>
+			<forward name="mSessionExpiry" path="/mSessionExpiry.do"/>
+			<forward name="LicenseError" path="/jsp/tabcomponent/LicenseError.jsp?backToHome=true"/>
+			<forward name="SessionExpire" path="/jsp/accounts/SessionExpire.jsp"/>
+		</action>
+		<action path="/SecureLink" type="com.adventnet.sym.adsm.common.webclient.accounts.PasswordSelfService" name="LoginBean" parameter="methodToCall" scope="session" validate="false">
+			<forward name="EnterUserRP" path="/accounts/Reset"/>
+			<forward name="EnterUserUA" path="/accounts/UnLock"/>		
+			<forward name="mPasswordSelfService" path="/mPasswordSelfService.do"/>
+			<forward name="mSessionExpiry" path="/mSessionExpiry.do"/>
+			<forward name="LicenseError" path="/jsp/tabcomponent/LicenseError.jsp?backToHome=true"/>
+			<forward name="SessionExpire" path="/jsp/accounts/SessionExpire.jsp"/>
+		</action>
+		<!--Status Msg Pages-->
+		<action path="/SessionExpiry" type="com.adventnet.sym.adsm.common.webclient.accounts.SessionExpiry" parameter="methodToCall">
+			<forward name="sessionExpiry" path="/jsp/accounts/SessionExpire.jsp"/>
+		</action>
+	</action-mappings>
+</struts-config>

@@ -1,0 +1,90 @@
+	<!-- $Id$ -->
+	<!DOCTYPE
+ tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.3//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_3.dtd"
+	>
+<tiles-definitions>
+	<definition name="CommonLayout" path="/jsp/mobile/mapp/passwordselfservice/PasswordSelfServiceLayout.jsp">
+		<put name="import" value="/jsp/mobile/mapp/common/TagsImport.jsp"/>
+		<put name="alert" value="/jsp/mobile/mapp/common/Alert.jsp"/>
+		<put name="body" value=""/>
+	</definition>
+	<definition name="LayoutComponent" path="/jsp/mobile/mapp/passwordselfservice/LayoutComponents.jsp">
+		<put name="import" value="/jsp/mobile/mapp/common/TagsImport.jsp"/>
+		<put name="alert" value="/jsp/mobile/mapp/common/Alert.jsp"/>
+		<put name="session" value="/jsp/mobile/mapp/passwordselfservice/accounts/SessionDelimiter.jsp"/>
+		<put name="status" value="/jsp/mobile/mapp/common/Status.jsp"/>
+		<put name="body" value=""/>
+	</definition>
+	<definition name="VerifyUser" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/VerifyUser.jsp"/>
+	</definition>
+	<definition name="Home" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/index.jsp"/>
+	</definition>
+	<definition name="ChooseVerifyMode" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/ChooseVerifyMode.jsp"/>
+	</definition>
+	<definition name="ChooseRecipient" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/ChooseRecipient.jsp"/>
+	</definition>
+	<definition name="VerifyCode" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/VerificationCode.jsp"/>
+	</definition>
+	<definition name="SecurityQA" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/SecurityQA.jsp"/>
+	</definition>
+	<definition name="ADSecurityQA" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/ADSecurityQA.jsp"/>
+	</definition>
+	<definition name="MobileAuthCode" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/MobileAuthCode.jsp"/>
+	</definition>
+	<definition name="ResetPassword" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/ResetPassword.jsp"/>
+		<put name="policyreq" value="/jsp/mobile/mapp/passwordselfservice/PasswordPolicyRequirements.jsp"/>
+	</definition>
+	<definition name="UnlockAccount" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/UnlockAccount.jsp"/>
+	</definition>
+	<definition name="Enrollment" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/selfservice/Enrollment.jsp"/>
+	</definition>
+	<definition name="BackupCode" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/selfservice/BackupVerificationCode.jsp"/>
+	</definition>
+	<definition name="ChangePassword" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/selfservice/ChangePassword.jsp"/>
+	</definition>
+	<definition name="UMCP" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/selfservice/UserMustChangePassword.jsp"/>
+	</definition>
+	<definition name="Login" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/authentication/login.jsp"/>
+	</definition>
+	<definition name="SessionExpire" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/SessionExpire.jsp"/>
+	</definition>
+	<definition name="WFResetUnlock" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/ADQuestions.jsp"/>
+	</definition>
+	<definition name="GlobalError" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/common/GlobalError.jsp"/>
+	</definition>
+	<definition name="SearchPage" extends="CommonLayout">
+		<put name="body" value="/jsp/mobile/mapp/directoryupdate/employeesearch/EmployeeSearch.jsp"/>
+	</definition>
+	<definition name="DuoAuthenticator" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/DuoAuthenticator.jsp"/>
+	</definition>
+	<definition name="RSAAuthenticator" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/RSAAuthenticator.jsp"/>
+	</definition>
+	<definition name="RADIUSAuthenticator" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/RADIUSAuthenticator.jsp"/>
+	</definition>
+	<definition name="Disclaimer" extends="LayoutComponent">
+		<put name="body" value="/jsp/mobile/mapp/passwordselfservice/accounts/UserDisclaimer.jsp"/>
+	</definition>
+</tiles-definitions>

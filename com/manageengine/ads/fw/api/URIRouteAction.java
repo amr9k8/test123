@@ -1,0 +1,15 @@
+package com.manageengine.ads.fw.api;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import org.apache.struts.action.Action;
+import org.apache.struts.action.ActionForm;
+import org.apache.struts.action.ActionForward;
+import org.apache.struts.action.ActionMapping;
+
+public class URIRouteAction extends Action {
+   public ActionForward execute(ActionMapping mapping, ActionForm form, HttpServletRequest request, HttpServletResponse response) {
+      URIRouteAPI servletAPI = URIRouteAPI.getInstance();
+      return mapping.findForward(servletAPI.execute(request, response));
+   }
+}

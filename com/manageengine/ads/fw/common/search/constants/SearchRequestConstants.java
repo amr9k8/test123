@@ -1,0 +1,42 @@
+package com.manageengine.ads.fw.common.search.constants;
+
+public class SearchRequestConstants {
+   public static final String REQUEST = "request";
+   public static final String START_FROM = "FROM";
+   public static final String LIMIT = "LIMIT";
+   public static final String SORT_TYPE = "SORT_TYPE";
+   public static final String QUERY = "QUERY";
+   public static final String TIMEZONE = "TIMEZONE";
+   public static final String DATE = "DATE";
+   public static final String START_TIME = "startTime";
+   public static final String END_TIME = "endTime";
+   public static final String IS_TOP_DATA = "IS_TOP_DATA";
+   public static final String VIEW_FIELD = "VIEWFIELD";
+   public static final String INTERVAL = "interval";
+   public static final String IS_LIMIT_RESTRICTED = "isLimitRestricted";
+   public static final String USER_ID = "USER_ID";
+   public static final String TIME_FORMAT = "TIME_FORMAT";
+   public static final String SS_INPUTS = "INPUTS";
+   public static final String SS_SID = "SID";
+   public static final String SS_SEARCH_NAME = "SEARCH_NAME";
+   public static final String SS_CRITERIA_TYPE = "CRITERIA_TYPE";
+   public static final String SS_BASIC_CRITERIA = "BASIC_CRITERIA";
+   public static final String SS_SELECTED_LOGTYPES = "LOGTYPE";
+   public static final String SS_ADVFORMATTED_CRITERIA = "ADV_FORMATTED_CRITERIA";
+   public static final String SS_ALL_LOGTYPES = "ALL_LOGTYPES";
+   public static final String SS_TYPE = "TYPE";
+   public static final String SS_SHARED_BY = "SHARED_BY";
+   public static final String SS_USERS = "USERS";
+   public static final String SS_ROLES = "ROLES";
+   public static final String SS_SEND_MAIL_NOTIF = "SEND_MAIL_NOTIF";
+   public static final String FS_SELECTED_FIELDS = "SELECTED_FIELDS";
+   public static final String DATE_TIME_FILTER = "dateTimeFilter";
+   public static final String REST_SEARCH = "REST_SEARCH";
+   public static final String BULK_SEARCH = "BULK_SEARCH";
+   public static final String RESPONSE_TYPE = "response_type";
+   public static final String CLIENT = "client";
+   public static final String BULK_SEARCH_REQ_ID = "REQUEST_ID";
+   public static final String PATH_REST_EXPORT_SEARCH_API = "/searchRestExport";
+   public static final String PATH_SEARCH_REST_API = "/searchRestApi";
+   public static final String ERROR_CODE = "ErrorCode";
+}

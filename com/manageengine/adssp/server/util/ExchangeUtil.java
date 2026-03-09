@@ -1,0 +1,121 @@
+package com.manageengine.adssp.server.util;
+
+import com.adventnet.ds.query.Column;
+import com.adventnet.ds.query.Criteria;
+import com.adventnet.ds.query.Join;
+import com.adventnet.ds.query.SelectQuery;
+import com.adventnet.ds.query.SelectQueryImpl;
+import com.adventnet.ds.query.SortColumn;
+import com.adventnet.ds.query.Table;
+import com.adventnet.persistence.DataObject;
+import com.adventnet.persistence.Row;
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class ExchangeUtil {
+   public static String[] mailBoxColumns = new String[]{"NAME", "MAIL_NICK_NAME", "DN_STRING", "OBJECT_GUID", "E_MAIL", "DISPLAY_NAME"};
+   private static String exchangeServerTable = "ADSMExchangeServers";
+   private static String mailBoxStoreTable = "ADSMMailBoxStores";
+   private static String adminGroupTable = "ADSMExchAdminGroups";
+
+   public static ArrayList getExchangeAdminGroups(String domainName) {
+      ArrayList list = new ArrayList();
+
+      try {
+         Table table = new Table(adminGroupTable);
+         SelectQuery selectQuery = new SelectQueryImpl(table);
+         Criteria criteria = new Criteria(new Column(adminGroupTable, "DOMAIN_NAME"), domainName, 0);
+         selectQuery.setCriteria(criteria);
+         selectQuery.addSelectColumn(new Column(adminGroupTable, "*"));
+         selectQuery.addSortColumn(new SortColumn(new Column(adminGroupTable, "ADMIN_GROUP_NAME"), true));
+         DataObject dataObj = CommonUtil.getPersistence().get(selectQuery);
+         Iterator it = dataObj.getRows(adminGroupTable);
+         ArrayList groupNameList = new ArrayList();
+         ArrayList groupDNList = new ArrayList();
+
+         while (it.hasNext()) {
+            Row r = (Row)it.next();
+            String serverName = (String)r.get("ADMIN_GROUP_NAME");
+            String legacyDN = (String)r.get("ADMIN_GRP_LEGACYDN");
+            groupNameList.add(serverName);
+            groupDNList.add(legacyDN);
+         }
+
+         list.add(groupNameList);
+         list.add(groupDNList);
+      } catch (Exception var12) {
+         var12.printStackTrace();
+      }
+
+      return list;
+   }
+
+   public static ArrayList getMailBoxStores(String domainName, String serverDistinguishedName) {
+      ArrayList list = new ArrayList();
+
+      try {
+         Table baseTable = new Table(mailBoxStoreTable);
+         SelectQueryImpl sq = new SelectQueryImpl(baseTable);
+         Join join = new Join(
+            baseTable, new Table(exchangeServerTable), new String[]{"DOMAIN_EXCHANGE_SERVER_ID"}, new String[]{"DOMAIN_EXCHANGE_SERVER_ID"}, 2
+         );
+         sq.addJoin(join);
+         sq.addSelectColumn(new Column(null, "*"));
+         sq.addSortColumn(new SortColumn(new Column(mailBoxStoreTable, "STORE_NAME"), true));
+         Criteria crit = new Criteria(new Column(exchangeServerTable, "DOMAIN_NAME"), domainName, 0);
+         crit = crit.and(new Criteria(new Column(exchangeServerTable, "LEGACY_EXCHANGE_DN"), serverDistinguishedName, 0));
+         sq.setCriteria(crit);
+         DataObject dataObj = CommonUtil.getPersistence().get(sq);
+         Iterator it = dataObj.getRows(mailBoxStoreTable);
+         ArrayList storeNameList = new ArrayList();
+         ArrayList storeDNList = new ArrayList();
+
+         while (it.hasNext()) {
+            Row r = (Row)it.next();
+            String storeName = (String)r.get("STORE_NAME");
+            String distinguishedName = (String)r.get("STORE_DISTINGUISHED_NAME");
+            storeNameList.add(storeName);
+            storeDNList.add(distinguishedName);
+         }
+
+         list.add(storeNameList);
+         list.add(storeDNList);
+      } catch (Exception var14) {
+         var14.printStackTrace();
+      }
+
+      return list;
+   }
+
+   public static ArrayList getExchangeServers(String domainName) {
+      ArrayList list = new ArrayList();
+
+      try {
+         Table table = new Table(exchangeServerTable);
+         SelectQuery selectQuery = new SelectQueryImpl(table);
+         Criteria criteria = new Criteria(new Column(exchangeServerTable, "DOMAIN_NAME"), domainName, 0);
+         selectQuery.setCriteria(criteria);
+         selectQuery.addSelectColumn(new Column(exchangeServerTable, "*"));
+         selectQuery.addSortColumn(new SortColumn(new Column(exchangeServerTable, "SERVER_NAME"), true));
+         DataObject dataObj = CommonUtil.getPersistence().get(selectQuery);
+         Iterator it = dataObj.getRows(exchangeServerTable);
+         ArrayList serverNameList = new ArrayList();
+         ArrayList serverDNList = new ArrayList();
+
+         while (it.hasNext()) {
+            Row r = (Row)it.next();
+            String serverName = (String)r.get("SERVER_NAME");
+            String distinguishedName = (String)r.get("LEGACY_EXCHANGE_DN");
+            serverNameList.add(serverName);
+            serverDNList.add(distinguishedName);
+         }
+
+         list.add(serverNameList);
+         list.add(serverDNList);
+      } catch (Exception var12) {
+         var12.printStackTrace();
+      }
+
+      return list;
+   }
+}

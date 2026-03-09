@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<servletForwards>
+    <request url="/RestAPI/EmbedGraph">
+        <forward name="success" path="/jsp/embed-resource/EmbedGraph.jsp"/>
+        <forward name="failure" path="/adsf/jsp/layout/EmbedDashboardError.jsp"/>
+    </request>
+    <request url="/RestAPI/EmbedDashboard">
+        <forward name="success" path="/jsp/embed-resource/EmbedDashboard.jsp"/>
+        <forward name="failure" path="/adsf/jsp/layout/EmbedDashboardError.jsp"/>
+    </request>
+</servletForwards>

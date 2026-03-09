@@ -1,0 +1,42 @@
+package com.manageengine.ads.fw.common.reports.criteria;
+
+public interface JSONCriteriaConstants {
+   String LOGIC = "logic";
+   String IS_ARRAY = "isArr";
+   String CRITERIA = "crit";
+   String KEY = "key";
+   String VALUE = "value";
+   String CONDITION = "condi";
+   int AND = 111;
+   int OR = 100;
+   int NUMBER = 101;
+   int TEXT = 102;
+   int SELECT = 103;
+   int ARRAY = 104;
+   int BYTES = 107;
+   int EQUALS = 1;
+   int NOT_EQUALS = 2;
+   int STARTS = 3;
+   int CONTAINS = 4;
+   int BETWEEN = 5;
+   int PARTIAL_EQUALS = 6;
+   int PARTIAL_CONTAINS = 7;
+   int NOT_STARTS = 8;
+   int NOT_CONTAINS = 9;
+   int NOT_BETWEEN = 10;
+   int LESS_THAN = 11;
+   int GREATOR_THAN = 12;
+   int MATCHES = 13;
+   int NOT_MATCHES = 14;
+   int ENDS = 15;
+   int NOT_ENDS = 16;
+   int IS_NOT_EMPTY = 17;
+   int IS_EMPTY = 18;
+   int IN = 20;
+   int NOT_GREATER_THAN = 21;
+   int NOT_LESS_THAN = 22;
+   String GROUP = "crit";
+   String TYPE = "type";
+   String VALUE1 = "value1";
+   String VALUE2 = "value2";
+}

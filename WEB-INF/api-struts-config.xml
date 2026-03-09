@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+	<!-- $Id$ -->
+	<!DOCTYPE
+ struts-config PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+"http://struts.apache.org/dtds/struts-config_1_3.dtd"
+	>
+<struts-config>
+	<action-mappings>
+		<!--ADSolutions Configuration - Starting-->
+		<!--Layout Forward Pages-->	
+        <action path="/ADSEmbedLayout" type="com.manageengine.ads.fw.dashboard.DashboardAction" parameter="mTCall" validate="false" scope="session" />		
+ 	    <action path = "/EmbedGraph" forward = "/jsp/embed-resource/EmbedGraph.jsp"/>
+ 	    <action path = "/EmbedDashboard" forward = "/jsp/embed-resource/EmbedDashboard.jsp"/>		
+		<action path="/WC/Promotion" type="com.manageengine.ads.fw.promotion.PromotionAction" scope="request" validate="false" parameter="mTCall"/>	
+		
+		<!--GetDashboard Forward Pages-->
+		<action path="/GetDashboard" type="com.adventnet.sym.adsm.common.webclient.api.GetDashboard" parameter="operation" validate="false" scope="session">
+			<forward name="lhsContainers" path="/adsf/jsp/layout/LHSContainers.jsp"/>
+			<forward name="unavailable" path="/adsf/jsp/layout/Unavailable.jsp"/>
+			<forward name="graph" path="/jsp/dashboard/Graph.jsp"/>
+		</action>
+		<!--License Upgrade from ADS-->
+		<action path="/UpgradeLicense" type="com.adventnet.sym.adsm.common.webclient.api.LicenseMgr" parameter="operation" validate="false" scope="session">
+			<forward name="result" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<!--License Manager API-->
+		<action path="/LicenseMgr" type="com.adventnet.sym.adsm.common.webclient.api.LicenseMgr" parameter="operation" validate="false" scope="session">
+			<forward name="result" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<!--ADSolutions Configuration - Ending-->
+		<action path="/PasswordSelfServiceAPI" type="com.adventnet.sym.adsm.common.webclient.api.passwordselfservice.PSSAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/accounts/selfservice" type="com.adventnet.sym.adsm.common.webclient.api.passwordselfservice.PSSAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/accounts/initApplication" type="com.adventnet.sym.adsm.common.webclient.api.passwordselfservice.PSSAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/accounts/mfa" type="com.adventnet.sym.adsm.common.webclient.api.passwordselfservice.PSSAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/accounts/login" type="com.adventnet.sym.adsm.common.webclient.api.authentication.AuthAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/SecureMessagingAPI" type="com.manageengine.adssp.client.api.SSPSecureMessagingAPI" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/WindowsLogonTFA" type="com.adventnet.sym.adsm.common.webclient.api.tfa.WLTFAAction" parameter="operation" scope="session" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/AuthenticationAPI" type="com.adventnet.sym.adsm.common.webclient.api.authentication.AuthAction" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/EnrollmentAPI" type="com.adventnet.sym.adsm.common.webclient.api.selfservice.enrollment.EnrollmentAction" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/MFARecoveryAPI" type="com.adventnet.sym.adsm.common.webclient.api.selfservice.enrollment.EnrollmentAction" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/ChangePasswordAPI" type="com.adventnet.sym.adsm.common.webclient.api.selfservice.changepassword.ChangePasswordAction" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/PMAgent/PasswordSync" type="com.manageengine.ads.fw.agent.passwordmanager.PasswordChangeNotifier" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/PMAgent/InitializeAgent" type="com.manageengine.ads.fw.agent.passwordmanager.InitializeAgent" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<action path="/PMAgent/PasswordSelfServiceAPI" type="com.adventnet.sym.adsm.common.webclient.api.passwordselfservice.PSSAction" parameter="operation" validate="false">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>
+		<!--GetADSearch Forward Pages-->
+		<action path="/EmpSearch" type="com.adventnet.sym.adsm.common.webclient.api.EmployeeSearch" parameter="operation" validate="false" scope="session">
+			<forward name="employeeSearchBox" path="/jsp/empsearch/ADSSearchBox.jsp"/>
+			<forward name="employeeSearchResult" path="/jsp/empsearch/ADSSearchResult.jsp"/>
+		</action>
+		<action path="/SSOutAction" type="com.manageengine.ads.fw.sso.cookie.SSOutAction" parameter="operation" validate="false" scope="session">
+			<forward name="logoutPage" path="/jsp/logout.jsp"/>
+		</action>
+		<action path="/AppsHome" type="com.manageengine.ads.fw.appspane.AppsPaneAction" parameter="mTCall" scope="request">
+			<forward name="homePage" path="/jsp/common/AppsPaneHome.jsp"/>
+			<forward name="appsPane" path="/adsf/jsp/common/appspane/AppsPane.jsp"/>
+		</action>
+		<action path="/DomainSettings" type="com.manageengine.adssp.client.api.ADSDomainAPI" parameter="mTCall" validate="false" scope="session">
+			<forward name="success" path="/adsf/jsp/common/RestAPIResponse.jsp"/>
+		</action>		
+	</action-mappings>
+</struts-config>
